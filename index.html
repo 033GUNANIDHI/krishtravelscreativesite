@@ -3,339 +3,1585 @@
 <head>
 <meta charset="utf-8">
 <title>Krish Travels – Waiting Zone</title>
-<meta name="claude:search" content="A waiting-time hub for Krish Travels customers with a travel quiz, memory and riddle games, Thirukkural reading, Spotify embeds and a breathing exercise. Visitors answer five quick questions while a little bus drives along a road, then get a boarding-pass style result with a travel personality and a Tamil Nadu destination. Also has a Next trip enga? destination spinner. Similar to a personality quiz or a boarding pass generator.">
+<meta name="description" content="Krish Travels waiting-time hub with travel personality quiz, destination spinner, Tamil Nadu games, Thirukkural, ambient travel sounds and breathing exercise.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9f3ef" id="theme-color-meta">
+<meta property="og:title" content="Krish Travels – Waiting Zone">
+<meta property="og:description" content="Travel quiz, mini games, Thirukkural, ambient sounds & breathing exercise while you wait for your bus.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon-512.png">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@500;700;800&family=Mukta+Malar:wght@400;600&display=swap">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@500;700;800&family=Mukta+Malar:wght@400;600;700&display=swap">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem("kt-theme");
+    if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}
+  }catch(e){}
+})();
+</script>
 <style>
-:root{--bg:#e9f3ef;--card:#fffdf6;--ink:#12302f;--mute:#4a6665;--road:#2b3b3a;--bus:#f2b705;--accent:#e8553d;--line:#b9d3cc;--btn-ink:#12302f;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1f1e;--card:#182b29;--ink:#f1efe4;--mute:#a8c0bb;--road:#0a1514;--line:#2c4744;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1f1e;--card:#182b29;--ink:#f1efe4;--mute:#a8c0bb;--road:#0a1514;--line:#2c4744;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{
+  --bg:#e9f3ef;--card:#fffdf6;--ink:#12302f;--mute:#4a6665;--road:#2b3b3a;
+  --bus:#f2b705;--accent:#e8553d;--line:#b9d3cc;--btn-ink:#12302f;
+  --ok:#1b6e44;--ok-bg:#d6f5e3;--bad:#b42318;--bad-bg:#fde4e1;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1f1e;--card:#182b29;--ink:#f1efe4;--mute:#a8c0bb;--road:#0a1514;--line:#2c4744;
+    --ok:#6ce9a6;--ok-bg:#143627;--bad:#fda29b;--bad-bg:#421c1a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1f1e;--card:#182b29;--ink:#f1efe4;--mute:#a8c0bb;--road:#0a1514;--line:#2c4744;
+  --ok:#6ce9a6;--ok-bg:#143627;--bad:#fda29b;--bad-bg:#421c1a;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Mukta Malar","Noto Sans Tamil",system-ui,sans-serif;font-size:1.05rem;line-height:1.55}
-main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-h1,h2,h3,.disp{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}
-.brand i{background:var(--bus);color:var(--btn-ink);border-radius:8px;padding:2px 10px;font-style:normal}
-h1{font-size:clamp(2.2rem,9vw,3.4rem);font-weight:800;margin:28px 0 12px}
-.lead{color:var(--mute);margin:0 0 24px;max-width:46ch}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Mukta Malar","Noto Sans Tamil",system-ui,sans-serif;
+  font-size:1.05rem;line-height:1.55;overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+main{
+  max-width:640px;margin:0 auto;
+  padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(48px + env(safe-area-inset-bottom,0px));
+}
+h1,h2,h3,.disp{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;line-height:1.18;margin:0}
+h1{font-size:clamp(1.9rem,7.8vw,3.1rem);font-weight:800;margin:24px 0 12px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:48ch}
 .card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:20px}
-button{font:inherit;cursor:pointer;color:var(--ink)}
-button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.go{background:var(--bus);color:var(--btn-ink);border:2px solid var(--ink);border-radius:999px;padding:10px 26px;font-family:"Baloo Thambi 2",system-ui,sans-serif;font-weight:700;font-size:1.15rem;box-shadow:0 4px 0 var(--ink)}
-.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.ghost{background:transparent;border:2px solid var(--ink);border-radius:999px;padding:8px 18px;font-weight:600}
+.card h3{font-size:1.42rem;margin-bottom:6px}
+.stack{display:grid;gap:18px;margin-top:18px}
+[hidden]{display:none!important}
+
+button{font:inherit;cursor:pointer;color:var(--ink);touch-action:manipulation}
+button:disabled{opacity:.65;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{touch-action:manipulation}
+
+.go{
+  background:var(--bus);color:var(--btn-ink);border:2px solid var(--ink);
+  border-radius:999px;padding:10px 24px;min-height:48px;
+  font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-weight:700;font-size:1.06rem;
+  box-shadow:0 4px 0 var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.go:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+a.go{text-decoration:none}
+.ghost{
+  background:transparent;border:2px solid var(--ink);border-radius:999px;
+  padding:8px 18px;min-height:46px;font-weight:600;text-decoration:none;color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.ghost:hover:not(:disabled){background:var(--bg)}
+.ghost.active{background:var(--bus);color:var(--btn-ink)}
+.small-btn{min-height:40px;padding:6px 14px;font-size:.93rem}
+
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hdr-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.logo{
+  display:inline-block;background:#fffdf6;border:2px solid var(--ink);
+  border-radius:14px;padding:4px 10px;line-height:0;flex-shrink:0;
+}
+.logo img{height:48px;width:auto;display:block}
+.pill-btn{
+  height:42px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--card);padding:0 11px;font-weight:700;font-size:.86rem;
+  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+}
+.icon-btn{
+  width:42px;height:42px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--card);display:inline-flex;align-items:center;justify-content:center;
+  font-size:1.1rem;padding:0;
+}
+.callp{
+  background:var(--bus);color:var(--btn-ink);border:2px solid var(--ink);
+  border-radius:999px;padding:0 13px;font-weight:700;text-decoration:none;
+  height:42px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:.95rem;
+}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0 4px;padding-bottom:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  white-space:nowrap;border:2px solid var(--ink);background:transparent;
+  border-radius:999px;padding:6px 14px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;
+}
+.tabs button b{font-weight:400}
+.tabs button[aria-selected="true"]{background:var(--bus);color:var(--btn-ink)}
+
 .road{position:relative;height:44px;background:var(--road);border-radius:10px;margin:0 0 18px;overflow:hidden}
 .road::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed #f1efe4aa}
-.bus{position:absolute;top:2px;left:0;font-size:2rem;line-height:40px;transition:left .6s cubic-bezier(.5,1.4,.5,1);transform:scaleX(-1)}
-.q{font-size:1.5rem;font-weight:700;margin-bottom:14px}
-.opts{display:grid;gap:10px}
-.opt{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:1.05rem}
-.opt:hover{border-color:var(--ink)}
-.opt.on{background:var(--bus);color:var(--btn-ink);border-color:var(--ink);transition:background .15s}
-.count{color:var(--mute);font-size:.95rem;margin-bottom:6px}
-.ticket{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:18px;overflow:hidden}
-.ticket .top{background:var(--bus);color:var(--btn-ink);padding:12px 20px;display:flex;justify-content:space-between;font-weight:700;border-bottom:2px dashed var(--ink)}
-.ticket .body{padding:18px 20px}
-.ticket h2{font-size:2.1rem;font-weight:800;margin:4px 0 8px}
-.row{display:flex;gap:24px;flex-wrap:wrap;margin:14px 0}
-.row small{display:block;color:var(--mute)}
-.row b{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:1.3rem}
-.stamp{position:absolute;right:14px;bottom:14px;border:3px solid var(--accent);color:var(--accent);border-radius:10px;padding:2px 10px;transform:rotate(-8deg);font-family:"Baloo Thambi 2",system-ui,sans-serif;font-weight:800;opacity:.9}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.spin{margin-top:36px}
-.spin h3{font-size:1.6rem;margin-bottom:6px}
-.wheel{font-family:"Baloo Thambi 2",system-ui,sans-serif;font-size:2.4rem;font-weight:800;min-height:3.2rem;margin:10px 0}
-[hidden]{display:none!important}
-.foot{margin-top:40px;color:var(--mute);font-size:.95rem}
-@media (prefers-reduced-motion:reduce){.bus{transition:none}}
-
-.tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0 4px;padding-bottom:6px}
-.tabs button{white-space:nowrap;border:2px solid var(--ink);background:transparent;border-radius:999px;padding:6px 16px;font-weight:600}
-.tabs button[aria-pressed="true"]{background:var(--bus);color:var(--btn-ink)}
-.card h3{font-size:1.5rem;margin-bottom:6px}
-.stack{display:grid;gap:18px;margin-top:18px}
-.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.tile{aspect-ratio:1;font-size:2rem;background:var(--bus);border:2px solid var(--ink);border-radius:12px}
-.tile.up{background:var(--card)}
-.kural{font-size:1.3rem;line-height:1.7;margin:10px 0}
-.links{display:grid;gap:8px;margin-top:10px}
-.links a{color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;font-weight:600}
-.links a:hover{border-color:var(--ink)}
-.bc{width:140px;height:140px;border-radius:50%;background:var(--bus);border:2px solid var(--ink);margin:26px auto;transition:transform 4s ease-in-out}
-.center{text-align:center}
-iframe{width:100%;border:0;border-radius:12px;margin-top:10px}
-.logo{display:inline-block;background:#fffdf6;border-radius:14px;padding:4px 12px;line-height:0}
-.logo img{height:56px;width:auto;display:block}
-a.go{display:inline-block;text-decoration:none}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-
-html{-webkit-text-size-adjust:100%}
-body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-button,a{touch-action:manipulation}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.callp{background:var(--bus);color:var(--btn-ink);border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.tabs button{display:inline-flex;align-items:center;gap:6px;min-height:44px}
-.tabs button b{font-weight:400}
-.opt{min-height:52px}
-.go,.ghost{min-height:48px}
-@media (max-width:640px){
-main{padding:14px 14px 120px}
-h1{margin-top:20px}
-.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--ink);z-index:20;gap:4px;overflow:visible}
-.tabs button{flex:1;flex-direction:column;justify-content:center;border:0;border-radius:12px;padding:4px 2px;min-height:56px;font-size:.78rem;gap:0;line-height:1.2}
-.tabs button b{font-size:1.35rem}
-.q{font-size:1.3rem}
-.ticket h2{font-size:1.8rem}
-#why{margin-bottom:60px!important}
-.cta .go{flex:1 1 100%;text-align:center}
-.actions .go,.actions .ghost{flex:1 1 100%}
-.row{gap:16px}
-.logo img{height:48px}
+.bus{
+  position:absolute;top:2px;left:4px;font-size:2rem;line-height:40px;
+  transition:left .55s cubic-bezier(.5,1.4,.5,1);transform:scaleX(-1);
 }
-@media (max-width:360px){.tabs button{font-size:.7rem}.mem{gap:6px}.tile{font-size:1.6rem}}
+.q{font-size:1.35rem;font-weight:700;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{
+  text-align:left;background:var(--bg);border:2px solid var(--line);
+  border-radius:12px;padding:12px 14px;font-size:1.02rem;min-height:52px;
+  transition:border-color .15s,background .15s;
+}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.on{background:var(--bus);color:var(--btn-ink);border-color:var(--ink)}
+.opt.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.count{color:var(--mute);font-size:.95rem;margin-bottom:6px}
+.status-msg{margin:8px 0 0;font-weight:600;color:var(--ink);min-height:1.4em}
+.status-msg.ok{color:var(--ok)}
+.status-msg.bad{color:var(--bad)}
+
+.ticket{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:18px;overflow:hidden}
+.ticket .ticket-top{
+  background:var(--bus);color:var(--btn-ink);padding:12px 20px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-weight:700;border-bottom:2px dashed var(--ink);
+}
+.ticket .body{padding:18px 20px 66px}
+.ticket h2{font-size:1.95rem;font-weight:800;margin:4px 0 6px}
+.row{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0}
+.row small{display:block;color:var(--mute)}
+.row b{font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:1.25rem}
+.stamp{
+  position:absolute;right:14px;bottom:14px;border:3px solid var(--accent);
+  color:var(--accent);border-radius:10px;padding:2px 10px;transform:rotate(-8deg);
+  font-family:"Baloo Thambi 2",system-ui,sans-serif;font-weight:800;opacity:.92;
+  pointer-events:none;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+.spin-box{margin-top:26px}
+.wheel{
+  font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:2.15rem;
+  font-weight:800;min-height:3rem;margin:10px 0 6px;
+}
+.spin-info{
+  background:var(--bg);border:2px dashed var(--line);border-radius:12px;
+  padding:10px 14px;margin:10px 0 14px;font-size:.97rem;
+}
+
+.checklist-bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0 12px}
+.checklist-bar span{display:block;height:100%;background:var(--bus);width:0;transition:width .25s ease}
+.checklist{display:grid;gap:8px;margin-bottom:12px}
+.chk-item{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:var(--bg);border:2px solid var(--line);border-radius:12px;cursor:pointer;
+}
+.chk-item:has(input:checked){border-color:var(--ok);background:var(--ok-bg)}
+.chk-item input{width:20px;height:20px;accent-color:var(--ok);margin:0;flex-shrink:0}
+.chk-item span{font-weight:600}
+.chk-item:has(input:checked) span{text-decoration:line-through;opacity:.85}
+
+.game-meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:4px 0 10px;color:var(--mute);font-size:.95rem}
+.game-meta b{color:var(--ink)}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.tile{
+  aspect-ratio:1;font-size:2rem;background:var(--bus);color:var(--btn-ink);
+  border:2px solid var(--ink);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s,transform .12s;
+}
+.tile:active:not(:disabled){transform:scale(.96)}
+.tile.up{background:var(--card);color:var(--ink)}
+.tile.matched{background:var(--ok-bg);border-color:var(--ok)}
+
+.scramble-answer{
+  display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:8px;
+  background:var(--bg);border:2px dashed var(--ink);border-radius:12px;
+  margin:12px 0;align-items:center;justify-content:center;
+}
+.scramble-pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.letter{
+  min-width:42px;height:44px;border-radius:10px;border:2px solid var(--ink);
+  background:var(--bus);color:var(--btn-ink);
+  font-family:"Baloo Thambi 2",system-ui,sans-serif;font-weight:800;font-size:1.15rem;
+  display:inline-flex;align-items:center;justify-content:center;padding:0 10px;
+}
+.letter.picked{background:var(--card);color:var(--ink)}
+.letter:disabled{opacity:.35}
+
+.kural-meta{color:var(--mute);font-size:.9rem;font-weight:600;margin-bottom:4px}
+.kural{font-size:1.25rem;line-height:1.75;margin:8px 0 10px;white-space:pre-line;font-weight:600}
+.links{display:grid;gap:8px;margin-top:10px}
+.links a{
+  color:var(--ink);border:2px solid var(--line);border-radius:12px;
+  padding:10px 14px;text-decoration:none;font-weight:600;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.links a small{color:var(--mute);font-weight:400}
+.links a:hover{border-color:var(--ink)}
+
+.tip-grid{display:grid;gap:10px;margin-top:10px}
+.tip{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.tip b{display:block;font-family:"Baloo Thambi 2","Noto Sans Tamil",system-ui,sans-serif;font-size:1.08rem}
+.tip small{color:var(--mute)}
+
+.sound-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.snd-btn{
+  border:2px solid var(--ink);background:var(--bg);border-radius:14px;
+  padding:12px 10px;font-weight:700;min-height:64px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+}
+.snd-btn[aria-pressed="true"]{background:var(--bus);color:var(--btn-ink)}
+.vol-row{display:flex;align-items:center;gap:10px;margin-top:8px;color:var(--mute);font-size:.95rem}
+.vol-row input[type="range"]{flex:1;accent-color:var(--ink)}
+iframe{width:100%;border:0;border-radius:12px;margin-top:8px}
+
+.bc-wrap{height:224px;display:flex;align-items:center;justify-content:center;margin:10px 0}
+.bc{
+  width:140px;height:140px;border-radius:50%;background:var(--bus);
+  border:3px solid var(--ink);transition:transform 4s ease-in-out;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Baloo Thambi 2",system-ui,sans-serif;font-weight:800;font-size:1.4rem;
+  color:var(--btn-ink);
+}
+.dur-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.center{text-align:center}
+
+.office-card{margin-top:26px}
+.office-addr{color:var(--mute);margin:4px 0 12px;font-size:.96rem}
+
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.foot{
+  margin-top:24px;color:var(--mute);font-size:.93rem;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
+.foot-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+@media (prefers-reduced-motion:reduce){
+  .bus,.bc,.opt,.tile,.checklist-bar span{transition:none}
+}
+@media (max-width:640px){
+  main{padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(116px + env(safe-area-inset-bottom,0px))}
+  h1{margin-top:18px}
+  .tabs{
+    position:fixed;left:0;right:0;bottom:0;margin:0;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+    background:var(--card);border-top:2px solid var(--ink);z-index:20;gap:4px;overflow:visible;
+  }
+  .tabs button{
+    flex:1;flex-direction:column;justify-content:center;border:0;border-radius:12px;
+    padding:4px 2px;min-height:56px;font-size:.73rem;gap:0;line-height:1.2;
+  }
+  .tabs button b{font-size:1.28rem}
+  .q{font-size:1.2rem}
+  .ticket h2{font-size:1.65rem}
+  .cta .go{flex:1 1 100%}
+  .actions .go,.actions .ghost{flex:1 1 100%}
+  .row{gap:16px}
+  .logo img{height:40px}
+}
+@media (max-width:400px){
+  .logo{padding:3px 7px}
+  .logo img{height:34px}
+  .pill-btn{height:38px;padding:0 9px;font-size:.8rem}
+  .icon-btn{width:38px;height:38px;font-size:1rem}
+  .callp{height:38px;padding:0 10px;font-size:.86rem}
+  .tabs button{font-size:.66rem}
+  .mem{gap:6px}
+  .tile{font-size:1.55rem}
+}
 </style>
 </head>
 <body>
 <main>
-<header class="top"><a class="logo" href="https://www.krishtravels.co.in/index.html" target="_blank" rel="noopener noreferrer"><img src="logo.png" alt="Krish Travels" height="56"></a><a class="callp" href="tel:+917845715742" aria-label="Call Krish Travels">📞 Call</a></header>
+  <header class="hdr">
+    <a class="logo" href="https://www.krishtravels.co.in/index.html" target="_blank" rel="noopener noreferrer">
+      <img src="logo.png" alt="Krish Travels" height="48">
+    </a>
+    <div class="hdr-right">
+      <button type="button" class="pill-btn" id="langBtn" aria-label="Switch language">தமிழ்</button>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Dark mode toggle" aria-pressed="false" title="Theme">🌙</button>
+      <a class="callp" id="hdrCall" href="tel:+917845715742" aria-label="Call Krish Travels">📞 <span id="hdrCallTxt">Call</span></a>
+    </div>
+  </header>
 
-<nav class="tabs" aria-label="Sections">
-<button data-tab="quiz" aria-pressed="true"><b>🎯</b><span>Quiz</span></button>
-<button data-tab="games" aria-pressed="false"><b>🎮</b><span>Games</span></button>
-<button data-tab="read" aria-pressed="false"><b>📖</b><span>Padikka</span></button>
-<button data-tab="listen" aria-pressed="false"><b>🎧</b><span>Kettukko</span></button>
-<button data-tab="calm" aria-pressed="false"><b>🌿</b><span>Amaithi</span></button>
-</nav>
-<div id="tab-quiz" class="tab">
-<section id="intro">
-<h1>Unga travel personality enna?</h1>
-<p class="lead">Just 5 kelvi. Bus la unga seat pakkathula ukkaruravanga yaar-nu kooda theriyum. Mudinja, unga next trip enga-nu naanga solrom.</p>
-<button class="go" id="start">Start pannunga</button>
-</section>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="t-quiz" data-tab="quiz" aria-selected="true" aria-controls="tab-quiz"><b>🎯</b><span id="lbl-t-quiz">Quiz</span></button>
+    <button type="button" role="tab" id="t-games" data-tab="games" aria-selected="false" aria-controls="tab-games"><b>🎮</b><span id="lbl-t-games">Games</span></button>
+    <button type="button" role="tab" id="t-read" data-tab="read" aria-selected="false" aria-controls="tab-read"><b>📖</b><span id="lbl-t-read">Padikka</span></button>
+    <button type="button" role="tab" id="t-listen" data-tab="listen" aria-selected="false" aria-controls="tab-listen"><b>🎧</b><span id="lbl-t-listen">Kettukko</span></button>
+    <button type="button" role="tab" id="t-calm" data-tab="calm" aria-selected="false" aria-controls="tab-calm"><b>🌿</b><span id="lbl-t-calm">Amaithi</span></button>
+  </nav>
 
-<section id="quiz" hidden>
-<div class="road" aria-hidden="true"><span class="bus" id="bus">🚌</span></div>
-<div class="card">
-<div class="count" id="count"></div>
-<div class="q" id="q"></div>
-<div class="opts" id="opts"></div>
-</div>
-</section>
+  <!-- QUIZ TAB -->
+  <div id="tab-quiz" class="tab" role="tabpanel" aria-labelledby="t-quiz">
+    <section id="intro">
+      <h1 id="introTitle">Unga travel personality enna?</h1>
+      <p class="lead" id="introLead">Just 5 kelvi. Bus la unga seat pakkathula ukkaruravanga yaar-nu kooda theriyum. Mudinja, unga next trip enga-nu naanga solrom.</p>
+      <button type="button" class="go" id="start">Start pannunga</button>
+    </section>
 
-<section id="result" hidden>
-<div class="ticket">
-<div class="top"><span>Boarding pass</span><span id="seat"></span></div>
-<div class="body">
-<div class="count">Unga travel personality</div>
-<h2 id="pname"></h2>
-<p id="ptag" style="margin:0"></p>
-<div class="row">
-<div><small>Destination</small><b id="dest"></b></div>
-<div><small>Best for</small><b id="best"></b></div>
-</div>
-<p id="why" style="color:var(--mute);margin:0 0 34px"></p>
-</div>
-<div class="stamp">CONFIRMED*</div>
-</div>
-<p class="count" style="margin-top:8px">*Fun-ku thaan. Real booking ku Krish Travels ah contact pannunga.</p>
-<div class="actions">
-<button class="go" id="copy">Result copy pannunga</button>
-<button class="ghost" id="again">Marubadiyum</button>
-</div>
-<p id="copied" class="count" role="status"></p>
-</section>
+    <section id="quiz" hidden>
+      <div class="road" aria-hidden="true"><span class="bus" id="bus">🚌</span></div>
+      <div class="card">
+        <div class="count" id="count"></div>
+        <div class="q" id="q"></div>
+        <div class="opts" id="opts"></div>
+      </div>
+    </section>
 
-<section class="spin card">
-<h3>Next trip enga?</h3>
-<p class="lead" style="margin:0">Mudivu edukka mudiyala-na, button ah amukkunga.</p>
-<div class="wheel" id="wheel" aria-live="polite">🎲</div>
-<button class="ghost" id="spin">Spin</button>
-</section>
+    <section id="result" hidden>
+      <div class="ticket">
+        <div class="ticket-top"><span id="bpTitle">Boarding pass</span><span id="seat"></span></div>
+        <div class="body">
+          <div class="count" id="refId">Unga travel personality</div>
+          <h2 id="pname"></h2>
+          <p id="ptag" style="margin:0"></p>
+          <div class="row">
+            <div><small id="lblDest">Destination</small><b id="dest"></b></div>
+            <div><small id="lblBest">Best for</small><b id="best"></b></div>
+          </div>
+          <p id="why" style="color:var(--mute);margin:0"></p>
+        </div>
+        <div class="stamp">CONFIRMED*</div>
+      </div>
+      <p class="count" id="funNote" style="margin-top:8px">*Fun-ku thaan. Real booking ku Krish Travels ah contact pannunga.</p>
+      <div class="actions">
+        <button type="button" class="go" id="copy">Copy result</button>
+        <a class="go" id="waShare" target="_blank" rel="noopener noreferrer">WhatsApp share</a>
+        <button type="button" class="ghost" id="dlPass">Pass download (PNG)</button>
+        <a class="ghost" id="waBook" target="_blank" rel="noopener noreferrer">Trip enquire</a>
+        <button type="button" class="ghost" id="again">Marubadiyum</button>
+      </div>
+      <p id="copied" class="status-msg" role="status"></p>
+    </section>
 
-</div>
+    <section class="spin-box card">
+      <h3 id="spinTitle">Next trip enga?</h3>
+      <p class="lead" id="spinLead" style="margin:0">Mudivu edukka mudiyala-na, button ah amukkunga.</p>
+      <div class="wheel" id="wheel" aria-live="polite">🎲</div>
+      <div class="spin-info" id="spinInfo" hidden></div>
+      <div class="actions" style="margin-top:10px">
+        <button type="button" class="ghost" id="spin">Spin</button>
+        <a class="go" id="spinWa" hidden target="_blank" rel="noopener noreferrer">Indha trip enquire</a>
+      </div>
+    </section>
 
-<div id="tab-games" class="tab stack" hidden>
-<div class="card">
-<h3>Memory match</h3>
-<p class="count">Rendu rendu ah match pannunga. Moves: <b id="mv">0</b></p>
-<div class="mem" id="mem"></div>
-<p id="mw" role="status" style="margin:0 0 10px"></p>
-<button class="ghost" id="mr">Marubadiyum</button>
-</div>
-<div class="card">
-<h3>Idhu entha ooru?</h3>
-<p class="q" id="rq" style="font-size:1.15rem"></p>
-<div class="opts" id="ro"></div>
-<p id="rf" role="status" class="count"></p>
-<button class="ghost" id="rr">Marubadiyum</button>
-</div>
-</div>
+    <section class="spin-box card">
+      <h3 id="chkTitle">Bag pack panniteengala?</h3>
+      <p class="count" style="margin:0"><span id="chkSub">Tick pannuna items auto-save aagum.</span> <b id="chkCount">0 / 8</b></p>
+      <div class="checklist-bar" aria-hidden="true"><span id="chkBar"></span></div>
+      <div class="checklist" id="checklist"></div>
+      <button type="button" class="ghost small-btn" id="chkReset">Reset list</button>
+    </section>
+  </div>
 
-<div id="tab-read" class="tab stack" hidden>
-<div class="card">
-<h3>Innaikku oru Thirukkural</h3>
-<div class="kural" id="kt"></div>
-<p id="km" style="color:var(--mute);margin:0 0 12px"></p>
-<button class="ghost" id="kn">Adutha kural</button>
-</div>
-<div class="card">
-<h3>Free ah padikka</h3>
-<p class="count" style="margin:0">Intha websites la Tamil books, kathaigal free ah padikkalam.</p>
-<div class="links">
-<a href="https://www.projectmadurai.org" target="_blank" rel="noopener noreferrer">Project Madurai</a>
-<a href="https://www.tamildigitallibrary.in" target="_blank" rel="noopener noreferrer">Tamil Digital Library</a>
-<a href="https://ta.wikisource.org" target="_blank" rel="noopener noreferrer">Tamil Wikisource</a>
-<a href="https://www.gutenberg.org" target="_blank" rel="noopener noreferrer">Project Gutenberg (English)</a>
-</div>
-</div>
-</div>
+  <!-- GAMES TAB -->
+  <div id="tab-games" class="tab stack" role="tabpanel" aria-labelledby="t-games" hidden>
+    <div class="card">
+      <h3 id="memTitle">Memory match</h3>
+      <div class="game-meta">
+        <span><span id="lblMoves">Moves</span>: <b id="mv">0</b></span>
+        <span><span id="lblTime">Time</span>: <b id="mt">00:00</b></span>
+        <span><span id="lblBestScore">Best</span>: <b id="mb">—</b></span>
+      </div>
+      <div class="mem" id="mem"></div>
+      <p id="mw" class="status-msg ok" role="status" style="margin-bottom:10px"></p>
+      <button type="button" class="ghost" id="mr">Marubadiyum</button>
+    </div>
 
-<div id="tab-listen" class="tab stack" hidden>
-<div class="card">
-<h3>Kettukitte irunga</h3>
-<p class="count" style="margin:0">Podcast, melody, calm music – bus varra varaikkum.</p>
-<div id="sp"></div>
-</div>
-</div>
+    <div class="card">
+      <h3 id="ridTitle">Idhu entha ooru?</h3>
+      <div class="game-meta">
+        <span id="rp">Kelvi 1 / 8</span>
+        <span><span id="lblScore">Score</span>: <b id="rsc">0</b></span>
+      </div>
+      <p class="q" id="rq" style="font-size:1.15rem"></p>
+      <div class="opts" id="ro"></div>
+      <p id="rf" role="status" class="status-msg" style="margin-bottom:10px"></p>
+      <button type="button" class="ghost" id="rr">Marubadiyum</button>
+    </div>
 
-<div id="tab-calm" class="tab stack" hidden>
-<div class="card center">
-<h3>2 nimisham amaithi</h3>
-<p class="count" style="margin:0">Circle perusa aagum bothu moochu ulla, siriyadhaagum bothu veliya.</p>
-<div class="bc" id="bc"></div>
-<p class="disp" id="bt" style="font-size:1.5rem;min-height:2rem" aria-live="polite">Ready ah?</p>
-<button class="go" id="bst">Start</button>
-</div>
-</div>
+    <div class="card">
+      <h3 id="scTitle">Ooru scramble</h3>
+      <div class="game-meta">
+        <span><span id="lblStreak">Streak</span>: <b id="scStreak">0</b></span>
+        <span id="scHint" style="color:var(--mute)"></span>
+      </div>
+      <div class="scramble-answer" id="scAns" aria-label="Selected letters"></div>
+      <div class="scramble-pool" id="scPool" aria-label="Available letters"></div>
+      <p id="scMsg" role="status" class="status-msg" style="margin-bottom:10px"></p>
+      <div class="actions" style="margin-top:6px">
+        <button type="button" class="ghost small-btn" id="scHintBtn">Hint</button>
+        <button type="button" class="ghost small-btn" id="scClear">Clear</button>
+        <button type="button" class="ghost small-btn" id="scNext">Next ooru</button>
+      </div>
+    </div>
+  </div>
 
-<div class="cta">
-<a class="go" href="https://www.krishtravels.co.in/index.html" target="_blank" rel="noopener noreferrer">Krish Travels la book pannunga</a>
-<a class="go" href="tel:+917845715742">Call: 78457 15742</a>
-<a class="go" id="wa" hidden target="_blank" rel="noopener noreferrer">WhatsApp pannunga</a>
-</div>
-<p class="foot">Krish Travels – safe ah, sirippoda poyittu vaanga.</p>
+  <!-- READ TAB -->
+  <div id="tab-read" class="tab stack" role="tabpanel" aria-labelledby="t-read" hidden>
+    <div class="card">
+      <h3 id="kTitle">Innaikku oru Thirukkural</h3>
+      <div class="kural-meta" id="kmeta"></div>
+      <div class="kural" id="kt" lang="ta"></div>
+      <p id="km" style="color:var(--mute);margin:0 0 14px"></p>
+      <div class="actions" style="margin-top:0">
+        <button type="button" class="ghost" id="kn">Adutha kural</button>
+        <button type="button" class="ghost" id="krnd">Random</button>
+        <a class="go" id="kwa" target="_blank" rel="noopener noreferrer">Share</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="readTitle">Free ah padikka</h3>
+      <p class="count" id="readLead" style="margin:0">Intha websites la Tamil books, kathaigal free ah padikkalam.</p>
+      <div class="links">
+        <a href="https://www.projectmadurai.org" target="_blank" rel="noopener noreferrer"><span>Project Madurai</span><small id="rl1">Tamil classics</small></a>
+        <a href="https://www.tamildigitallibrary.in" target="_blank" rel="noopener noreferrer"><span>Tamil Digital Library</span><small id="rl2">Books &amp; archive</small></a>
+        <a href="https://ta.wikisource.org" target="_blank" rel="noopener noreferrer"><span>Tamil Wikisource</span><small id="rl3">Free texts</small></a>
+        <a href="https://www.gutenberg.org" target="_blank" rel="noopener noreferrer"><span>Project Gutenberg</span><small id="rl4">English classics</small></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="tipsTitle">Quick Tamil Nadu travel tips</h3>
+      <div class="tip-grid" id="tipsGrid"></div>
+    </div>
+  </div>
+
+  <!-- LISTEN TAB -->
+  <div id="tab-listen" class="tab stack" role="tabpanel" aria-labelledby="t-listen" hidden>
+    <div class="card">
+      <h3 id="sndTitle">Offline calm sounds</h3>
+      <p class="count" id="sndLead" style="margin:0">Internet illa-na kooda work aagum. Bus stand noise block panna headphones podunga.</p>
+      <div class="sound-grid">
+        <button type="button" class="snd-btn" data-snd="rain" aria-pressed="false"><span>🌧️</span><span id="sndRain">Mazhai</span></button>
+        <button type="button" class="snd-btn" data-snd="ocean" aria-pressed="false"><span>🌊</span><span id="sndOcean">Kadal alai</span></button>
+        <button type="button" class="snd-btn" data-snd="bus" aria-pressed="false"><span>🚌</span><span id="sndBus">Night ride</span></button>
+      </div>
+      <div class="vol-row">
+        <label for="sndVol" id="lblVol">Volume</label>
+        <input id="sndVol" type="range" min="0" max="100" value="45">
+        <button type="button" class="ghost small-btn" id="sndStop" disabled>Stop</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="spTitle">Kettukitte irunga</h3>
+      <p class="count" id="spLead" style="margin:0">Podcast, melody, calm music – bus varra varaikkum.</p>
+      <div id="sp"></div>
+    </div>
+  </div>
+
+  <!-- CALM TAB -->
+  <div id="tab-calm" class="tab stack" role="tabpanel" aria-labelledby="t-calm" hidden>
+    <div class="card center">
+      <h3 id="calmTitle">Amaithi time</h3>
+      <p class="count" id="calmLead" style="margin:0">Circle perusa aagum bothu moochu ulla, siriyadhaagum bothu veliya.</p>
+      <div class="dur-row" role="group" aria-label="Duration">
+        <button type="button" class="ghost small-btn" data-dur="60" id="dur1">1 min</button>
+        <button type="button" class="ghost small-btn active" data-dur="120" id="dur2">2 min</button>
+        <button type="button" class="ghost small-btn" data-dur="300" id="dur5">5 min</button>
+      </div>
+      <div class="bc-wrap">
+        <div class="bc" id="bc">02:00</div>
+      </div>
+      <p class="disp" id="bt" style="font-size:1.45rem;min-height:2rem;margin-bottom:6px" aria-live="polite">Ready ah?</p>
+      <p class="count" id="brounds" style="margin-bottom:14px">Rounds: 0</p>
+      <button type="button" class="go" id="bst">Start</button>
+    </div>
+  </div>
+
+  <!-- OFFICE LOCATION & GOOGLE REVIEW CARD -->
+  <section class="card office-card">
+    <h3 id="officeTitle">Office &amp; Review</h3>
+    <p class="office-addr" id="officeAddr"></p>
+    <div class="actions" style="margin-top:0">
+      <a class="ghost" id="mapLink" target="_blank" rel="noopener noreferrer">📍 <span id="mapTxt">Google Maps</span></a>
+      <a class="ghost" id="reviewLink" target="_blank" rel="noopener noreferrer">⭐ <span id="reviewTxt">Review / Feedback</span></a>
+    </div>
+  </section>
+
+  <div class="cta">
+    <a class="go" id="bookLink" href="https://www.krishtravels.co.in/index.html" target="_blank" rel="noopener noreferrer">Krish Travels la book pannunga</a>
+    <a class="go" id="callLink" href="tel:+917845715742">Call: 78457 15742</a>
+    <a class="go" id="wa" hidden target="_blank" rel="noopener noreferrer">WhatsApp pannunga</a>
+  </div>
+  <div class="foot">
+    <span id="footTxt">Krish Travels – safe ah, sirippoda poyittu vaanga.</span>
+    <div class="foot-actions">
+      <button type="button" class="ghost small-btn" id="installBtn" hidden>📲 <span id="installTxt">Install App</span></button>
+      <a class="ghost small-btn" href="qr.html" id="qrLink">🖨️ <span id="qrTxt">QR Poster</span></a>
+      <button type="button" class="ghost small-btn" id="shareSite">Share page</button>
+    </div>
+  </div>
+  <p id="siteMsg" class="count" role="status" style="margin:6px 0 0"></p>
 </main>
 
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)};
-var Q=[
-{q:"Friday night. Bus ticket ready. Unga mood enna?",a:[["Sweater edukkanum, thanni ah paarkanum","hills"],["Sunrise paakka oru beach pothum","beach"],["Pazhaya kovil, kathai, kalvettu","heritage"],["Enga nalla biryani kidaikkum?","food"]]},
-{q:"Window seat la unga velai?",a:[["Mala, mugil, mist – photo photo photo","hills"],["Kadal kaathu mugathula padanum","beach"],["Ooru peyar ellam padikkuren","heritage"],["Snacks pack open pannuren","food"]]},
-{q:"Oru naal full free. Enna pannuveenga?",a:[["Tea estate la nadakka poven","hills"],["Alai la vilayaduven","beach"],["Museum, palace, temple – ellam paarpen","heritage"],["Street food crawl","food"]]},
-{q:"Unga bag la kandippa irukkurathu?",a:[["Jacket, monkey cap","hills"],["Sunglasses, sunscreen","beach"],["Camera, notebook","heritage"],["Tiffin box, extra plate","food"]]},
-{q:"Trip mudinjathum unga status?",a:[["Cold weather memories","hills"],["Sand la kaal adaiyalam","beach"],["Oru puthu varalaaru kathai","heritage"],["Oru kilo extra weight","food"]]}
-];
-var P={
-hills:{n:"Hill Station Dreamer",t:"Mist irundha podhum, ungalukku mood set.",d:["Ooty","Kodaikanal","Valparai"],b:"Kudumbam, couples",w:"Thanda kaathu, pachai, hot tea – ithu thaan unga vibe."},
-beach:{n:"Beach Bum",t:"Alai sound thaan unga favourite playlist.",d:["Kanyakumari","Rameswaram","Pondicherry"],b:"Friends gang",w:"Sunrise, sunset, rendum paakka ready-ah irukeenga."},
-heritage:{n:"Temple & Story Explorer",t:"Ovvoru kal-um ungalukku oru kathai solum.",d:["Madurai","Thanjavur","Rameswaram"],b:"Kudumbam, seniors",w:"Pazhaya idam-nu sonna unga kann minnum."},
-food:{n:"Foodie Wanderer",t:"Route ah restaurant vachu thaan plan pannuveenga.",d:["Madurai","Pondicherry","Karaikudi"],b:"Friends, foodies",w:"Trip la oru meal kooda miss pannamaattingal."}
-};
-var all=["Ooty","Kodaikanal","Kanyakumari","Rameswaram","Madurai","Pondicherry","Valparai","Thanjavur","Karaikudi","Munnar","Yercaud","Courtallam"];
-var step=0,score;
-function show(id){["intro","quiz","result"].forEach(function(s){$(s).hidden=s!==id})}
-function begin(){step=0;score={hills:0,beach:0,heritage:0,food:0};show("quiz");render()}
-function render(){
-var it=Q[step];
-$("count").textContent="Kelvi "+(step+1)+" / "+Q.length;
-$("q").textContent=it.q;
-$("bus").style.left="calc("+(step/Q.length*100)+"% - "+(step/Q.length*44)+"px + 4px)";
-var o=$("opts");o.innerHTML="";
-it.a.forEach(function(a){
-var b=document.createElement("button");b.className="opt";b.textContent=a[0];
-b.onclick=function(){b.classList.add("on");score[a[1]]++;
-$("bus").style.left="calc("+((step+1)/Q.length*100)+"% - "+((step+1)/Q.length*44)+"px + 4px)";
-setTimeout(function(){step++;if(step<Q.length)render();else finish()},550)};
-o.appendChild(b)});
-}
-var last="";
-function finish(){
-var k="hills",m=-1;
-Object.keys(score).forEach(function(x){if(score[x]>m){m=score[x];k=x}});
-var p=P[k],d=p.d[Math.floor(Math.random()*p.d.length)];
-$("pname").textContent=p.n;$("ptag").textContent=p.t;$("dest").textContent=d;$("best").textContent=p.b;$("why").textContent=p.w;
-$("seat").textContent="Seat "+(Math.floor(Math.random()*30)+1)+"W";
-last="Naan oru "+p.n+"! Next trip: "+d+". Krish Travels quiz try pannunga.";
-$("copied").textContent="";
-show("result");
-}
-$("start").onclick=begin;$("again").onclick=begin;
-$("copy").onclick=function(){
-var done=function(){$("copied").textContent="Copy aachu! Ippo friends ku anuppunga."};
-try{navigator.clipboard.writeText(last).then(done,function(){$("copied").textContent=last})}catch(e){$("copied").textContent=last}
-};
-var busy=false;
-$("spin").onclick=function(){
-if(busy)return;busy=true;var n=0,w=$("wheel");
-var t=setInterval(function(){w.textContent=all[Math.floor(Math.random()*all.length)];n++;
-if(n>14){clearInterval(t);w.textContent="🎉 "+w.textContent;busy=false}},90)};
-})();
-</script>
+  // === EASY CONFIG (edit here) ===
+  var CONFIG = {
+    PHONE: "+917845715742",
+    PHONE_LABEL: "78457 15742",
+    // WhatsApp number with country code, digits only (empty string hides button)
+    WA: "917845715742",
+    WEBSITE: "https://www.krishtravels.co.in/index.html",
+    // Office address & Google Maps link (update if your branch is different)
+    OFFICE_ADDRESS: "093/553 GP Theatre Building, Opp. Omni Bus Stand, Sathy Road, Gandhipuram, Coimbatore - 641012",
+    MAP_URL: "https://www.google.com/maps/search/?api=1&query=Krish+Travels+Gandhipuram+Coimbatore",
+    // Paste your exact Google Business Review link here (when empty, Feedback opens WhatsApp)
+    REVIEW_URL: "",
+    // Spotify links: e.g. [{t:"Tamil Podcast",u:"https://open.spotify.com/show/XXXX"}]
+    SPOTIFY: []
+  };
 
-<script>
-(function(){
-var $=function(i){return document.getElementById(i)};
-// Spotify: paste your own links here, e.g. {t:"Tamil Podcast",u:"https://open.spotify.com/show/XXXX"}
-var SPOTIFY=[];
-// WhatsApp number with country code, digits only, e.g. "919876543210"
-var WA="917845715742";
-if(WA){var w=$("wa");w.href="https://wa.me/"+WA;w.hidden=false}
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function fmtTime(sec){ return pad(Math.floor(sec / 60)) + ":" + pad(sec % 60); }
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function copyText(text, onDone, onFail){
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(onDone, function(){ fallbackCopy(text, onDone, onFail); });
+    } else {
+      fallbackCopy(text, onDone, onFail);
+    }
+  }
+  function fallbackCopy(text, onDone, onFail){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if(ok) onDone(); else onFail();
+    }catch(e){ onFail(); }
+  }
+  function waUrl(msg){
+    return "https://wa.me/" + (CONFIG.WA ? CONFIG.WA : "") + "?text=" + encodeURIComponent(msg);
+  }
+  function storeGet(key, fallback){
+    try{ var v = localStorage.getItem(key); return v === null ? fallback : v; }catch(e){ return fallback; }
+  }
+  function storeSet(key, val){
+    try{ localStorage.setItem(key, val); }catch(e){}
+  }
 
-document.querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){window.scrollTo(0,0);
-document.querySelectorAll(".tab").forEach(function(t){t.hidden=t.id!=="tab-"+b.dataset.tab});
-document.querySelectorAll("[data-tab]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")})}});
+  // === LANGUAGE STATE ("en" = Tanglish, "ta" = Pure Tamil) ===
+  var lang = storeGet("kt-lang", "en") === "ta" ? "ta" : "en";
+  function pick(pair){ return lang === "ta" ? pair[1] : pair[0]; }
 
-var em=["🚌","🏔️","🏖️","🛕","🍛","🎒"],first=null,lock=false,moves=0,pairs=0;
-function mem(){var g=$("mem");g.innerHTML="";moves=0;pairs=0;first=null;lock=false;$("mv").textContent="0";$("mw").textContent="";
-em.concat(em).sort(function(){return Math.random()-.5}).forEach(function(e){
-var b=document.createElement("button");b.className="tile";b.setAttribute("aria-label","Card");b.dataset.e=e;
-b.onclick=function(){flip(b)};g.appendChild(b)})}
-function flip(b){if(lock||b.classList.contains("up"))return;b.classList.add("up");b.textContent=b.dataset.e;
-if(!first){first=b;return}
-moves++;$("mv").textContent=moves;
-if(first.dataset.e===b.dataset.e){pairs++;first=null;if(pairs===em.length)$("mw").textContent="Super! "+moves+" move la mudichiteenga 🎉"}
-else{lock=true;var a=first;first=null;setTimeout(function(){a.classList.remove("up");a.textContent="";b.classList.remove("up");b.textContent="";lock=false},700)}}
-$("mr").onclick=mem;mem();
+  var UI = {
+    langBtn: ["தமிழ்", "Tanglish"],
+    hdrCall: ["Call", "அழை"],
+    tQuiz: ["Quiz", "வினாடி"],
+    tGames: ["Games", "விளையாட்டு"],
+    tRead: ["Padikka", "படிக்க"],
+    tListen: ["Kettukko", "கேட்க"],
+    tCalm: ["Amaithi", "அமைதி"],
+    introTitle: ["Unga travel personality enna?", "உங்கள் பயண ஆளுமை என்ன?"],
+    introLead: [
+      "Just 5 kelvi. Bus la unga seat pakkathula ukkaruravanga yaar-nu kooda theriyum. Mudinja, unga next trip enga-nu naanga solrom.",
+      "வெறும் 5 கேள்விகள். உங்கள் அடுத்த பயணம் எங்கு இருக்கலாம் என்று கண்டுபிடித்து சொல்கிறோம்."
+    ],
+    start: ["Start pannunga", "தொடங்குங்கள்"],
+    bpTitle: ["Boarding pass", "போர்டிங் பாஸ்"],
+    yourPers: ["Unga travel personality", "உங்கள் பயண ஆளுமை"],
+    lblDest: ["Destination", "பயண இடம்"],
+    lblBest: ["Best for", "யாருக்கு சிறந்தது"],
+    funNote: ["*Fun-ku thaan. Real booking ku Krish Travels ah contact pannunga.", "*மகிழ்ச்சிக்காக மட்டும். உண்மையான முன்பதிவுக்கு Krish Travels-ஐ தொடர்பு கொள்ளுங்கள்."],
+    copy: ["Copy result", "நகலெடு"],
+    waShare: ["WhatsApp share", "WhatsApp பகிர்"],
+    dlPass: ["Pass download (PNG)", "பாஸ் பதிவிறக்கு (PNG)"],
+    waBook: ["Trip enquire", "பயணம் விசாரிக்க"],
+    again: ["Marubadiyum", "மீண்டும்"],
+    copiedOk: ["Copy aachu! Ippo friends ku anuppunga.", "நகலெடுக்கப்பட்டது! நண்பர்களுக்கு அனுப்புங்கள்."],
+    dlOk: ["Boarding pass download aachu!", "போர்டிங் பாஸ் பதிவிறக்கப்பட்டது!"],
+    dlErr: ["Download mudiyala. Copy result try pannunga.", "பதிவிறக்க முடியவில்லை. நகலெடுத்து பகிருங்கள்."],
+    spinTitle: ["Next trip enga?", "அடுத்த பயணம் எங்கு?"],
+    spinLead: ["Mudivu edukka mudiyala-na, button ah amukkunga.", "முடிவு எடுக்க முடியவில்லை என்றால் பட்டனை அழுத்துங்கள்."],
+    spinBtn: ["Spin", "சுற்றுங்கள்"],
+    spinWa: ["Indha trip enquire", "இந்த பயணம் விசாரிக்க"],
+    bestTime: ["Best time", "சிறந்த காலம்"],
+    chkTitle: ["Bag pack panniteengala?", "பயணப் பை தயாரா?"],
+    chkSub: ["Tick pannuna items auto-save aagum.", "குறித்த பொருட்கள் தானாக சேமிக்கப்படும்."],
+    chkReady: [" 🎉 Ready!", " 🎉 தயார்!"],
+    chkReset: ["Reset list", "பட்டியலை மீட்டமை"],
+    memTitle: ["Memory match", "நினைவாற்றல் விளையாட்டு"],
+    lblMoves: ["Moves", "நகர்வுகள்"],
+    lblTime: ["Time", "நேரம்"],
+    lblBestScore: ["Best", "சிறந்தது"],
+    movesWord: ["moves", "நகர்வுகள்"],
+    ridTitle: ["Idhu entha ooru?", "இது எந்த ஊர்?"],
+    lblScore: ["Score", "மதிப்பெண்"],
+    scTitle: ["Ooru scramble", "ஊர் பெயர் கண்டுபிடி"],
+    lblStreak: ["Streak", "தொடர் வெற்றி"],
+    scPlaceholder: ["Keela irukkura letters tap pannunga", "கீழே உள்ள எழுத்துக்களைத் தொடுங்கள்"],
+    scHintBtn: ["Hint", "குறிப்பு"],
+    scClear: ["Clear", "அழி"],
+    scNext: ["Next ooru", "அடுத்த ஊர்"],
+    scTryAgain: ["Illa, marubadiyum try pannunga!", "தவறு, மீண்டும் முயற்சிக்கவும்!"],
+    kTitle: ["Innaikku oru Thirukkural", "இன்றைய திருக்குறள்"],
+    kNext: ["Adutha kural", "அடுத்த குறள்"],
+    kRnd: ["Random", "ஏதேனும்"],
+    kShare: ["Share", "பகிர்"],
+    readTitle: ["Free ah padikka", "இலவசமாக படிக்க"],
+    readLead: ["Intha websites la Tamil books, kathaigal free ah padikkalam.", "இந்த இணையதளங்களில் தமிழ் நூல்களும் கதைகளும் இலவசமாகப் படிக்கலாம்."],
+    rl1: ["Tamil classics", "தமிழ் இலக்கியம்"],
+    rl2: ["Books & archive", "நூலக ஆவணங்கள்"],
+    rl3: ["Free texts", "இலவச நூல்கள்"],
+    rl4: ["English classics", "ஆங்கில நூல்கள்"],
+    tipsTitle: ["Quick Tamil Nadu travel tips", "தமிழ்நாடு பயணக் குறிப்புகள்"],
+    sndTitle: ["Offline calm sounds", "இணையம் இல்லாமல் அமைதி ஒலிகள்"],
+    sndLead: ["Internet illa-na kooda work aagum. Bus stand noise block panna headphones podunga.", "இணையம் இல்லாமலும் இயங்கும். ஹெட்போன் அணிந்து கேளுங்கள்."],
+    sndRain: ["Mazhai", "மழை"],
+    sndOcean: ["Kadal alai", "கடல் அலை"],
+    sndBus: ["Night ride", "இரவுப் பயணம்"],
+    lblVol: ["Volume", "ஒலி அளவு"],
+    sndStop: ["Stop", "நிறுத்து"],
+    spTitle: ["Kettukitte irunga", "கேட்டுக்கொண்டே இருங்கள்"],
+    spLead: ["Podcast, melody, calm music – bus varra varaikkum.", "பாட்காஸ்ட், மெலடி, அமைதி இசை – பேருந்து வரும் வரை."],
+    calmTitle: ["Amaithi time", "அமைதி நேரம்"],
+    calmLead: ["Circle perusa aagum bothu moochu ulla, siriyadhaagum bothu veliya.", "வட்டம் பெரிதாகும்போது மூச்சை உள்ளே, சிறிதாகும்போது வெளியே விடுங்கள்."],
+    dur1: ["1 min", "1 நிமிடம்"],
+    dur2: ["2 min", "2 நிமிடம்"],
+    dur5: ["5 min", "5 நிமிடம்"],
+    readyQ: ["Ready ah?", "தயாரா?"],
+    startBtn: ["Start", "தொடங்கு"],
+    stopBtn: ["Nirutha", "நிறுத்து"],
+    calmDone: ["Super! Relaxed ah feel aagudha? 🌿", "அருமை! அமைதியாக உணர்கிறீர்களா? 🌿"],
+    roundsLbl: ["Rounds", "சுற்றுகள்"],
+    officeTitle: ["Office & Review", "அலுவலகம் & விமர்சனம்"],
+    mapTxt: ["Google Maps", "கூகுள் மேப்ஸ்"],
+    reviewGoogle: ["Google Review", "கூகுள் விமர்சனம்"],
+    reviewWa: ["Feedback anuppunga", "கருத்து அனுப்புங்கள்"],
+    bookLink: ["Krish Travels la book pannunga", "Krish Travels-ல் முன்பதிவு செய்யுங்கள்"],
+    callPrefix: ["Call", "அழை"],
+    waBtn: ["WhatsApp pannunga", "WhatsApp செய்யுங்கள்"],
+    footTxt: ["Krish Travels – safe ah, sirippoda poyittu vaanga.", "Krish Travels – பாதுகாப்பாக, புன்னகையுடன் பயணம் செய்யுங்கள்."],
+    installTxt: ["Install App", "ஆப் நிறுவு"],
+    qrTxt: ["QR Poster", "QR போஸ்டர்"],
+    shareSite: ["Share page", "பக்கத்தை பகிர்"],
+    kelvi: ["Kelvi", "கேள்வி"],
+    doneTxt: ["Mudinjuthu!", "முடிந்தது!"],
+    sharedOk: ["Shared! Nandri 🙌", "பகிரப்பட்டது! நன்றி 🙌"],
+    copiedLink: ["Page link copy aachu!", "இணைப்பு நகலெடுக்கப்பட்டது!"]
+  };
 
-var R=[["Malai raani, mist, thanda kaathu. Nilgiri la irukku.","Ooty",["Madurai","Ooty","Rameswaram"]],
-["Moonu kadal sera idam. Sunrise, sunset rendum paakkalam.","Kanyakumari",["Kanyakumari","Yercaud","Thanjavur"]],
-["Meenakshi Amman kovil irukkura thoonga nagaram.","Madurai",["Pondicherry","Coimbatore","Madurai"]],
-["French vibe, beach, cafe, yellow veedugal.","Pondicherry",["Pondicherry","Valparai","Karaikudi"]]];
-var ri=0,rs=0;
-function riddle(){var o=$("ro");o.innerHTML="";
-if(ri>=R.length){$("rq").textContent="Mudinjuthu! Ungal score: "+rs+" / "+R.length;return}
-$("rq").textContent=R[ri][0];
-R[ri][2].forEach(function(n){var b=document.createElement("button");b.className="opt";b.textContent=n;
-b.onclick=function(){var ok=n===R[ri][1];if(ok)rs++;$("rf").textContent=ok?"Correct! 🎉":"Illa. Sariyaana answer: "+R[ri][1];ri++;
-setTimeout(function(){$("rf").textContent="";riddle()},1200)};o.appendChild(b)})}
-$("rr").onclick=function(){ri=0;rs=0;riddle()};riddle();
+  // === APPLY CONFIG ===
+  $("bookLink").href = CONFIG.WEBSITE;
+  $("callLink").href = "tel:" + CONFIG.PHONE;
+  $("hdrCall").href = "tel:" + CONFIG.PHONE;
+  $("officeAddr").textContent = CONFIG.OFFICE_ADDRESS;
+  $("mapLink").href = CONFIG.MAP_URL;
+  if(CONFIG.REVIEW_URL){
+    $("reviewLink").href = CONFIG.REVIEW_URL;
+  } else {
+    $("reviewLink").href = waUrl("Hi Krish Travels, my journey feedback: ");
+  }
+  if(CONFIG.WA){
+    var waBtn = $("wa");
+    waBtn.href = waUrl("Hi Krish Travels, trip booking enquiry.");
+    waBtn.hidden = false;
+  }
 
-var K=[["அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு","Ezhuthukku ellam \u0027அ\u0027 muthal. Athu pola ulagukku muthal iraivan."],
-["கற்க கசடறக் கற்பவை கற்றபின் நிற்க அதற்குத் தக","Padikka vendiyathai thavarillama padi. Padicha pinnadi athupadi nadandhukko."],
-["இன்னாசெய் தாரை ஒறுத்தல் அவர்நாண நன்னயம் செய்து விடல்","Theengu seithavangala thandikka vendaam. Avanga vetkappadura alavukku nallathu senjuduvom."],
-["இனிய உளவாக இன்னாத கூறல் கனிஇருப்பக் காய்கவர்ந் தற்று","Inimaiyaana sol irukkum bothu kodumaiyaana sol pesuvathu, pazham irukka kaai thinbathu pola."]];
-var ki=Math.floor(Math.random()*K.length);
-function kural(){$("kt").textContent=K[ki][0];$("km").textContent=K[ki][1]}
-$("kn").onclick=function(){ki=(ki+1)%K.length;kural()};kural();
+  // === THEME TOGGLE ===
+  var themeBtn = $("themeBtn");
+  var themeMeta = $("theme-color-meta");
+  function isDarkNow(){
+    var set = document.documentElement.getAttribute("data-theme");
+    if(set === "dark") return true;
+    if(set === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncThemeUI(){
+    var dark = isDarkNow();
+    themeBtn.textContent = dark ? "☀️" : "🌙";
+    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    if(themeMeta) themeMeta.setAttribute("content", dark ? "#0f1f1e" : "#e9f3ef");
+  }
+  themeBtn.onclick = function(){
+    var next = isDarkNow() ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    storeSet("kt-theme", next);
+    syncThemeUI();
+  };
+  syncThemeUI();
+  if(window.matchMedia){
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if(mq.addEventListener) mq.addEventListener("change", syncThemeUI);
+  }
 
-var sp=$("sp");
-if(!SPOTIFY.length){
-sp.innerHTML='<div class="links"><a href="https://open.spotify.com/search/tamil%20podcast" target="_blank" rel="noopener noreferrer">Tamil podcasts – Spotify la thedunga</a><a href="https://open.spotify.com/search/tamil%20melody" target="_blank" rel="noopener noreferrer">Tamil melody – Spotify la thedunga</a><a href="https://open.spotify.com/search/calm%20music" target="_blank" rel="noopener noreferrer">Calm music – Spotify la thedunga</a></div>';
-}else{
-SPOTIFY.forEach(function(x){var m=/open\.spotify\.com\/(playlist|show|episode|album|track)\/([A-Za-z0-9]+)/.exec(x.u);if(!m)return;
-var h=document.createElement("h3");h.textContent=x.t;h.style.marginTop="14px";h.style.fontSize="1.15rem";
-var f=document.createElement("iframe");f.src="https://open.spotify.com/embed/"+m[1]+"/"+m[2];f.height="152";f.loading="lazy";
-f.allow="encrypted-media";f.title=x.t;sp.appendChild(h);sp.appendChild(f)})}
+  // === TABS (accessible tablist + keyboard arrows) ===
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll("[data-tab]"));
+  function activateTab(btn, focusTab){
+    var id = btn.dataset.tab;
+    document.querySelectorAll(".tab").forEach(function(panel){
+      panel.hidden = panel.id !== "tab-" + id;
+    });
+    tabBtns.forEach(function(b){
+      var on = b === btn;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+    if(focusTab) btn.focus();
+    if(window.scrollY > 40) window.scrollTo(0, 0);
+  }
+  tabBtns.forEach(function(b, idx){
+    b.tabIndex = idx === 0 ? 0 : -1;
+    b.onclick = function(){ activateTab(b, false); };
+    b.onkeydown = function(e){
+      if(e.key === "ArrowRight"){ e.preventDefault(); activateTab(tabBtns[(idx + 1) % tabBtns.length], true); }
+      else if(e.key === "ArrowLeft"){ e.preventDefault(); activateTab(tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length], true); }
+    };
+  });
 
-var br=null,ph=0,PH=[["Moochu ulla izhunga",4000,1.45],["Pidichukonga",3000,1.45],["Mella veliya vidunga",6000,1]];
-$("bst").onclick=function(){var c=$("bc");
-if(br){clearTimeout(br);br=null;c.style.transform="scale(1)";$("bt").textContent="Ready ah?";$("bst").textContent="Start";return}
-$("bst").textContent="Nirutha";ph=0;
-(function step(){var p=PH[ph%3];$("bt").textContent=p[0];c.style.transitionDuration=p[1]+"ms";c.style.transform="scale("+p[2]+")";ph++;br=setTimeout(step,p[1])})()};
+  // Share page button
+  $("shareSite").onclick = function(){
+    var msg = $("siteMsg");
+    if(navigator.share){
+      navigator.share({
+        title: "Krish Travels – Waiting Zone",
+        text: pick(["Bus varra varaikkum play pannunga — quiz, games, Thirukkural & calm sounds!", "பேருந்து வரும் வரை விளையாடுங்கள் — வினாடி, விளையாட்டு, திருக்குறள் & அமைதி ஒலிகள்!"]),
+        url: location.href
+      }).then(function(){ msg.textContent = pick(UI.sharedOk); }).catch(function(){});
+    } else {
+      copyText(location.href,
+        function(){ msg.textContent = pick(UI.copiedLink); },
+        function(){ msg.textContent = location.href; }
+      );
+    }
+  };
+
+  // === TRAVEL PERSONALITY QUIZ DATA (Tanglish + Tamil) ===
+  var Q = [
+    {
+      q:["Friday night. Bus ticket ready. Unga mood enna?","வெள்ளிக்கிழமை இரவு. பேருந்து டிக்கெட் தயார். உங்கள் மனநிலை என்ன?"],
+      a:[
+        [["Sweater edukkanum, thanni ah paarkanum","ஸ்வெட்டர் எடுத்துக்கிட்டு குளிரை ரசிக்கணும்"],"hills"],
+        [["Sunrise paakka oru beach pothum","சூரிய உதயம் பார்க்க ஒரு கடற்கரை போதும்"],"beach"],
+        [["Pazhaya kovil, kathai, kalvettu","பழைய கோவில், கதை, கல்வெட்டு"],"heritage"],
+        [["Enga nalla biryani kidaikkum?","எங்கு நல்ல பிரியாணி கிடைக்கும்?"],"food"]
+      ]
+    },
+    {
+      q:["Window seat la unga velai?","ஜன்னல் ஓர இருக்கையில் உங்கள் வேலை?"],
+      a:[
+        [["Mala, mugil, mist – photo photo photo","மலை, மேகம், பனி – போட்டோ எடுக்கறது"],"hills"],
+        [["Kadal kaathu mugathula padanum","கடல் காற்று முகத்தில் படணும்"],"beach"],
+        [["Ooru peyar ellam padikkuren","வழிப்பலகை ஊர் பெயர் படிப்பேன்"],"heritage"],
+        [["Snacks pack open pannuren","தின்பண்ட பையைத் திறப்பேன்"],"food"]
+      ]
+    },
+    {
+      q:["Oru naal full free. Enna pannuveenga?","ஒரு நாள் முழுவதும் ஓய்வு. என்ன செய்வீர்கள்?"],
+      a:[
+        [["Tea estate la nadakka poven","தேயிலைத் தோட்டத்தில் நடப்பேன்"],"hills"],
+        [["Alai la vilayaduven","கடல் அலையில் விளையாடுவேன்"],"beach"],
+        [["Museum, palace, temple – ellam paarpen","அருங்காட்சியகம், அரண்மனை, கோவில் பார்ப்பேன்"],"heritage"],
+        [["Street food crawl","தெருவோர உணவுகளை ருசிப்பேன்"],"food"]
+      ]
+    },
+    {
+      q:["Unga bag la kandippa irukkurathu?","உங்கள் பயணப் பையில் கண்டிப்பாக இருப்பது?"],
+      a:[
+        [["Jacket, monkey cap","ஜாக்கெட், கம்பளித் தொப்பி"],"hills"],
+        [["Sunglasses, sunscreen","கண்ணாடி, சன்ஸ்கிரீன்"],"beach"],
+        [["Camera, notebook","கேமரா, குறிப்பேடு"],"heritage"],
+        [["Tiffin box, extra plate","டிபன் பாக்ஸ், கூடுதல் தட்டு"],"food"]
+      ]
+    },
+    {
+      q:["Trip mudinjathum unga status?","பயணம் முடிந்ததும் உங்கள் ஸ்டேட்டஸ்?"],
+      a:[
+        [["Cold weather memories","குளிர் கால நினைவுகள்"],"hills"],
+        [["Sand la kaal adaiyalam","மணலில் காலடி தடம்"],"beach"],
+        [["Oru puthu varalaaru kathai","ஒரு புதிய வரலாற்றுக் கதை"],"heritage"],
+        [["Oru kilo extra weight","ஒரு கிலோ கூடுதல் எடை"],"food"]
+      ]
+    }
+  ];
+  var P = {
+    hills:{
+      n:["Hill Station Dreamer","மலைவாசஸ்தலக் காதலர்"],
+      t:["Mist irundha podhum, ungalukku mood set.","மூடுபனி இருந்தாலே உங்களுக்கு மகிழ்ச்சி."],
+      d:["Ooty","Kodaikanal","Valparai"],
+      b:["Kudumbam, couples","குடும்பம், தம்பதியர்"],
+      w:["Thanda kaathu, pachai, hot tea – ithu thaan unga vibe.","குளிர் காற்று, பசுமை, சூடான தேநீர் – இதுவே உங்கள் விருப்பம்."]
+    },
+    beach:{
+      n:["Beach Bum","கடற்கரை விரும்பி"],
+      t:["Alai sound thaan unga favourite playlist.","அலை ஓசைதான் உங்கள் விருப்பமான இசை."],
+      d:["Kanyakumari","Rameswaram","Pondicherry"],
+      b:["Friends gang","நண்பர்கள் குழு"],
+      w:["Sunrise, sunset, rendum paakka ready-ah irukeenga.","சூரிய உதயம், அஸ்தமனம் இரண்டும் பார்க்கத் தயார்."]
+    },
+    heritage:{
+      n:["Temple & Story Explorer","கோவில் & வரலாற்றுப் பயணி"],
+      t:["Ovvoru kal-um ungalukku oru kathai solum.","ஒவ்வொரு கல்லும் உங்களுக்கு ஒரு கதை சொல்லும்."],
+      d:["Madurai","Thanjavur","Rameswaram"],
+      b:["Kudumbam, seniors","குடும்பம், பெரியவர்கள்"],
+      w:["Pazhaya idam-nu sonna unga kann minnum.","பழமையான இடம் என்றால் உங்கள் முகம் மலரும்."]
+    },
+    food:{
+      n:["Foodie Wanderer","உணவுப் பிரியப் பயணி"],
+      t:["Route ah restaurant vachu thaan plan pannuveenga.","உணவகங்களை வைத்தே பயணத்தைத் திட்டமிடுவீர்கள்."],
+      d:["Madurai","Pondicherry","Karaikudi"],
+      b:["Friends, foodies","நண்பர்கள், உணவுப் பிரியர்கள்"],
+      w:["Trip la oru meal kooda miss pannamaatteenga.","பயணத்தில் ஒரு வேளை உணவையும் தவறவிட மாட்டீர்கள்."]
+    }
+  };
+  var DEST_INFO = {
+    Ooty:{vibe:["Nilgiri hills, tea gardens & cool mist.","நீலகிரி மலை, தேயிலைத் தோட்டம் & குளிர் பனி."],best:"Oct–Jun"},
+    Kodaikanal:{vibe:["Pine forests, lake boating & cozy chill.","பைன் காடுகள், ஏரி படகு சவாரி & குளிர்."],best:"Oct–Jun"},
+    Kanyakumari:{vibe:["Moonu kadal sangamam, sunrise & sunset.","முக்கடல் சங்கமம், சூரிய உதயம் & அஸ்தமனம்."],best:"Nov–Feb"},
+    Rameswaram:{vibe:["Pamban bridge, temple & calm sea breeze.","பாம்பன் பாலம், கோவில் & அமைதியான கடற்காற்று."],best:"Oct–Mar"},
+    Madurai:{vibe:["Meenakshi Amman kovil & late-night jigarthanda.","மீனாட்சி அம்மன் கோவில் & இரவு ஜிகர்தண்டா."],best:"Oct–Mar"},
+    Pondicherry:{vibe:["French lanes, cafes, yellow walls & beach.","பிரஞ்சு தெருக்கள், கஃபேக்கள் & கடற்கரை."],best:"Nov–Feb"},
+    Valparai:{vibe:["Hairpin bends, tea estates & quiet hills.","கொண்டை ஊசி வளைவுகள் & அமைதியான மலைகள்."],best:"Sep–May"},
+    Thanjavur:{vibe:["Brihadeeswarar Big Temple & Chola history.","பெரிய கோவில் & சோழர் வரலாறு."],best:"Nov–Feb"},
+    Karaikudi:{vibe:["Chettinad mansions, heritage & spicy feasts.","செட்டிநாடு மாளிகைகள் & சுவையான விருந்து."],best:"Nov–Feb"},
+    Munnar:{vibe:["Endless green slopes & misty viewpoints.","பச்சை மலைச் சரிவுகள் & பனி மூடிய காட்சிகள்."],best:"Sep–May"},
+    Yercaud:{vibe:["Peaceful hill retreat with lake & coffee smell.","ஏரியும் காபி மணமும் நிறைந்த அமைதியான மலை."],best:"Oct–Jun"},
+    Courtallam:{vibe:["Waterfalls, fresh air & family fun.","குற்றால அருவி, தூய காற்று & குடும்ப மகிழ்ச்சி."],best:"Jun–Sep"}
+  };
+  var DESTS = Object.keys(DEST_INFO);
+
+  var step = 0, score = null, qLock = false, qTimer = null;
+  var lastText = "", lastResult = null, lastSpun = "";
+
+  function showQuizView(id){
+    ["intro","quiz","result"].forEach(function(s){ $(s).hidden = s !== id; });
+  }
+  function beginQuiz(){
+    if(qTimer){ clearTimeout(qTimer); qTimer = null; }
+    step = 0; qLock = false;
+    score = {hills:0, beach:0, heritage:0, food:0};
+    showQuizView("quiz");
+    renderQ();
+  }
+  function setBusPos(progress){
+    $("bus").style.left = "calc(" + (progress * 100) + "% - " + (progress * 44) + "px + 4px)";
+  }
+  function renderQ(){
+    qLock = false;
+    var it = Q[step];
+    $("count").textContent = pick(UI.kelvi) + " " + (step + 1) + " / " + Q.length;
+    $("q").textContent = pick(it.q);
+    setBusPos(step / Q.length);
+    var opts = $("opts");
+    opts.innerHTML = "";
+    it.a.forEach(function(a){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.textContent = pick(a[0]);
+      b.onclick = function(){
+        if(qLock) return;
+        qLock = true;
+        b.classList.add("on");
+        opts.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
+        score[a[1]]++;
+        setBusPos((step + 1) / Q.length);
+        qTimer = setTimeout(function(){
+          qTimer = null;
+          step++;
+          if(step < Q.length) renderQ();
+          else finishQuiz();
+        }, 500);
+      };
+      opts.appendChild(b);
+    });
+  }
+  function renderResult(){
+    if(!lastResult) return;
+    var p = P[lastResult.key];
+    $("refId").textContent = pick(UI.yourPers) + " • Ref " + lastResult.ref;
+    $("pname").textContent = pick(p.n);
+    $("ptag").textContent = pick(p.t);
+    $("dest").textContent = lastResult.d;
+    $("best").textContent = pick(p.b);
+    $("why").textContent = pick(p.w);
+    $("seat").textContent = lastResult.seat;
+    lastText = "Naan oru " + p.n[0] + "! Next trip: " + lastResult.d + " (" + lastResult.seat + "). Krish Travels quiz try pannunga.";
+    $("waShare").href = "https://wa.me/?text=" + encodeURIComponent(lastText);
+    if(CONFIG.WA){
+      $("waBook").href = waUrl("Hi Krish Travels! Quiz result: " + p.n[0] + ". " + lastResult.d + " trip plan / booking details venum.");
+      $("waBook").hidden = false;
+    } else {
+      $("waBook").hidden = true;
+    }
+  }
+  function finishQuiz(){
+    var maxScore = -1, tied = [];
+    Object.keys(score).forEach(function(k){
+      if(score[k] > maxScore){ maxScore = score[k]; tied = [k]; }
+      else if(score[k] === maxScore){ tied.push(k); }
+    });
+    var winKey = tied[Math.floor(Math.random() * tied.length)];
+    var p = P[winKey];
+    var d = p.d[Math.floor(Math.random() * p.d.length)];
+    var seat = "Seat " + (Math.floor(Math.random() * 30) + 1) + "W";
+    var ref = "KT-" + (Math.floor(Math.random() * 9000) + 1000);
+    lastResult = {key:winKey, d:d, seat:seat, ref:ref};
+    renderResult();
+    $("copied").textContent = ""; $("copied").className = "status-msg";
+    showQuizView("result");
+  }
+  $("start").onclick = beginQuiz;
+  $("again").onclick = beginQuiz;
+  $("copy").onclick = function(){
+    if(!lastText) return;
+    var el = $("copied");
+    copyText(lastText,
+      function(){ el.className = "status-msg ok"; el.textContent = pick(UI.copiedOk); },
+      function(){ el.className = "status-msg"; el.textContent = lastText; }
+    );
+  };
+  $("dlPass").onclick = function(){
+    if(!lastResult) return;
+    try{
+      var p = P[lastResult.key];
+      var c = document.createElement("canvas");
+      c.width = 960; c.height = 540;
+      var ctx = c.getContext("2d");
+      ctx.fillStyle = "#e9f3ef"; ctx.fillRect(0, 0, c.width, c.height);
+      roundRect(ctx, 48, 44, 864, 452, 32, "#fffdf6", "#12302f", 6);
+      ctx.save();
+      roundRect(ctx, 48, 44, 864, 84, 32, "#f2b705", "#12302f", 6);
+      ctx.fillStyle = "#f2b705"; ctx.fillRect(51, 96, 858, 32);
+      ctx.restore();
+      ctx.strokeStyle = "#12302f"; ctx.lineWidth = 4; ctx.setLineDash([12, 8]);
+      ctx.beginPath(); ctx.moveTo(54, 128); ctx.lineTo(906, 128); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#12302f";
+      ctx.font = "800 32px 'Baloo Thambi 2', system-ui, sans-serif";
+      ctx.fillText("KRISH TRAVELS • BOARDING PASS", 84, 98);
+      ctx.textAlign = "right"; ctx.fillText(lastResult.seat, 876, 98); ctx.textAlign = "left";
+      ctx.fillStyle = "#4a6665"; ctx.font = "600 22px system-ui, sans-serif";
+      ctx.fillText("Travel Personality  •  Ref " + lastResult.ref, 84, 186);
+      ctx.fillStyle = "#12302f"; ctx.font = "800 50px 'Baloo Thambi 2', system-ui, sans-serif";
+      ctx.fillText(p.n[0], 84, 246);
+      ctx.font = "500 26px system-ui, sans-serif";
+      ctx.fillText(p.t[0], 84, 292);
+      ctx.fillStyle = "#4a6665"; ctx.font = "600 20px system-ui, sans-serif";
+      ctx.fillText("DESTINATION", 84, 356); ctx.fillText("BEST FOR", 420, 356);
+      ctx.fillStyle = "#12302f"; ctx.font = "800 38px 'Baloo Thambi 2', system-ui, sans-serif";
+      ctx.fillText(lastResult.d, 84, 400); ctx.fillText(p.b[0], 420, 400);
+      ctx.fillStyle = "#4a6665"; ctx.font = "500 20px system-ui, sans-serif";
+      ctx.fillText("krishtravels.co.in  •  " + CONFIG.PHONE_LABEL, 84, 456);
+      ctx.save(); ctx.translate(760, 412); ctx.rotate(-0.14);
+      roundRect(ctx, -102, -30, 204, 60, 12, "transparent", "#e8553d", 5);
+      ctx.fillStyle = "#e8553d"; ctx.textAlign = "center";
+      ctx.font = "800 28px system-ui, sans-serif";
+      ctx.fillText("CONFIRMED*", 0, 10);
+      ctx.restore();
+      var a = document.createElement("a");
+      a.download = "krish-travels-" + lastResult.d.toLowerCase() + ".png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+      $("copied").className = "status-msg ok";
+      $("copied").textContent = pick(UI.dlOk);
+    }catch(e){
+      $("copied").className = "status-msg bad";
+      $("copied").textContent = pick(UI.dlErr);
+    }
+  };
+  function roundRect(ctx, x, y, w, h, r, fill, stroke, lw){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+    if(fill && fill !== "transparent"){ ctx.fillStyle = fill; ctx.fill(); }
+    if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+  }
+
+  // === DESTINATION SPINNER ===
+  var spinBusy = false, prevPick = "";
+  function renderSpinInfo(){
+    if(!lastSpun) return;
+    var dInfo = DEST_INFO[lastSpun];
+    var info = $("spinInfo");
+    info.innerHTML = "";
+    var b = document.createElement("b");
+    b.textContent = lastSpun + " • " + pick(UI.bestTime) + ": " + dInfo.best;
+    var sp = document.createElement("div");
+    sp.style.color = "var(--mute)";
+    sp.textContent = pick(dInfo.vibe);
+    info.appendChild(b); info.appendChild(sp); info.hidden = false;
+  }
+  $("spin").onclick = function(){
+    if(spinBusy) return;
+    spinBusy = true;
+    var btn = $("spin"); btn.disabled = true;
+    var w = $("wheel"), info = $("spinInfo"), waLink = $("spinWa");
+    info.hidden = true; waLink.hidden = true;
+    var n = 0;
+    var t = setInterval(function(){
+      var pName = DESTS[Math.floor(Math.random() * DESTS.length)];
+      if(pName === prevPick) pName = DESTS[(DESTS.indexOf(pName) + 1) % DESTS.length];
+      prevPick = pName;
+      w.textContent = pName;
+      n++;
+      if(n > 15){
+        clearInterval(t);
+        lastSpun = pName;
+        w.textContent = "🎉 " + pName;
+        renderSpinInfo();
+        if(CONFIG.WA){
+          waLink.href = waUrl("Hi Krish Travels! " + pName + " trip ku booking / package details venum.");
+          waLink.hidden = false;
+        }
+        btn.disabled = false; spinBusy = false;
+      }
+    }, 85);
+  };
+
+  // === PACKING CHECKLIST ===
+  var CHECK_ITEMS = [
+    ["Ticket / Booking confirmation","டிக்கெட் / முன்பதிவு உறுதிப்படுத்தல்"],
+    ["Water bottle","தண்ணீர் பாட்டில்"],
+    ["Phone charger / Power bank","ஃபோன் சார்ஜர் / பவர் பேங்க்"],
+    ["Earphones","ஹெட்போன்"],
+    ["Light jacket / Shawl","ஜாக்கெட் / சால்வை"],
+    ["Snacks","தின்பண்டங்கள்"],
+    ["ID proof","அடையாள அட்டை"],
+    ["Basic tablets / Tissues","அடிப்படை மருந்துகள் / டிஷ்யூ"]
+  ];
+  var checkedMap = {};
+  try{ checkedMap = JSON.parse(storeGet("kt-checklist", "{}")) || {}; }catch(e){ checkedMap = {}; }
+  function renderChecklist(){
+    var wrap = $("checklist"); wrap.innerHTML = "";
+    CHECK_ITEMS.forEach(function(pair, idx){
+      var key = "i" + idx;
+      var lbl = document.createElement("label"); lbl.className = "chk-item";
+      var inp = document.createElement("input"); inp.type = "checkbox"; inp.checked = !!checkedMap[key];
+      inp.onchange = function(){
+        checkedMap[key] = inp.checked;
+        storeSet("kt-checklist", JSON.stringify(checkedMap));
+        updateChkProgress();
+      };
+      var tx = document.createElement("span"); tx.textContent = pick(pair);
+      lbl.appendChild(inp); lbl.appendChild(tx); wrap.appendChild(lbl);
+    });
+    updateChkProgress();
+  }
+  function updateChkProgress(){
+    var done = 0;
+    CHECK_ITEMS.forEach(function(_, idx){ if(checkedMap["i" + idx]) done++; });
+    $("chkCount").textContent = done + " / " + CHECK_ITEMS.length + (done === CHECK_ITEMS.length ? pick(UI.chkReady) : "");
+    $("chkBar").style.width = (done / CHECK_ITEMS.length * 100) + "%";
+  }
+  $("chkReset").onclick = function(){ checkedMap = {}; storeSet("kt-checklist", "{}"); renderChecklist(); };
+
+  // === MEMORY MATCH GAME ===
+  var MEM_EM = [
+    ["🚌","Bus"],["🏔️","Hills"],["🏖️","Beach"],
+    ["🛕","Temple"],["🍛","Food"],["🎒","Backpack"]
+  ];
+  var mFirst = null, mLock = false, mMoves = 0, mPairs = 0, mTimer = null, mSec = 0, mClock = null, mStarted = false;
+  var bestMoves = parseInt(storeGet("kt-mem-best", "0"), 10) || 0;
+  function showBest(){ $("mb").textContent = bestMoves > 0 ? bestMoves + " " + pick(UI.movesWord) : "—"; }
+  function stopMemClock(){ if(mClock){ clearInterval(mClock); mClock = null; } }
+  function startMemClock(){
+    if(mStarted) return;
+    mStarted = true;
+    mClock = setInterval(function(){ mSec++; $("mt").textContent = fmtTime(mSec); }, 1000);
+  }
+  function initMem(){
+    if(mTimer){ clearTimeout(mTimer); mTimer = null; }
+    stopMemClock();
+    mFirst = null; mLock = false; mMoves = 0; mPairs = 0; mSec = 0; mStarted = false;
+    $("mv").textContent = "0"; $("mt").textContent = "00:00"; $("mw").textContent = "";
+    showBest();
+    var g = $("mem"); g.innerHTML = "";
+    shuffle(MEM_EM.concat(MEM_EM)).forEach(function(item){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tile";
+      b.dataset.e = item[0]; b.dataset.name = item[1];
+      b.setAttribute("aria-label", "Hidden card");
+      b.onclick = function(){ flipTile(b); };
+      g.appendChild(b);
+    });
+  }
+  function flipTile(b){
+    if(mLock || b.classList.contains("up")) return;
+    startMemClock();
+    b.classList.add("up"); b.textContent = b.dataset.e; b.setAttribute("aria-label", b.dataset.name);
+    if(!mFirst){ mFirst = b; return; }
+    mMoves++; $("mv").textContent = mMoves;
+    if(mFirst.dataset.e === b.dataset.e){
+      mFirst.classList.add("matched"); b.classList.add("matched");
+      mFirst = null; mPairs++;
+      if(mPairs === MEM_EM.length){
+        stopMemClock();
+        var record = "";
+        if(bestMoves === 0 || mMoves < bestMoves){
+          bestMoves = mMoves; storeSet("kt-mem-best", String(bestMoves)); showBest();
+          record = pick([" New best! 🏆", " புதிய சாதனை! 🏆"]);
+        }
+        $("mw").textContent = pick([
+          "Super! " + mMoves + " moves (" + fmtTime(mSec) + ") la mudichiteenga 🎉" + record,
+          "அருமை! " + mMoves + " நகர்வுகளில் (" + fmtTime(mSec) + ") முடித்துவிட்டீர்கள் 🎉" + record
+        ]);
+      }
+    } else {
+      mLock = true; var a = mFirst; mFirst = null;
+      mTimer = setTimeout(function(){
+        mTimer = null;
+        a.classList.remove("up"); a.textContent = ""; a.setAttribute("aria-label", "Hidden card");
+        b.classList.remove("up"); b.textContent = ""; b.setAttribute("aria-label", "Hidden card");
+        mLock = false;
+      }, 650);
+    }
+  }
+  $("mr").onclick = initMem;
+  initMem();
+
+  // === IDHU ENTHA OORU? (8 Tamil Nadu riddles) ===
+  var RIDDLES = [
+    [["Malai raani, mist, thanda kaathu. Nilgiri la irukku.","மலைகளின் ராணி, பனி, குளிர் காற்று. நீலகிரியில் உள்ளது."],"Ooty",["Madurai","Ooty","Rameswaram"]],
+    [["Moonu kadal sera idam. Sunrise, sunset rendum paakkalam.","மூன்று கடல்கள் சங்கமிக்கும் இடம். உதயமும் அஸ்தமனமும் பார்க்கலாம்."],"Kanyakumari",["Kanyakumari","Yercaud","Thanjavur"]],
+    [["Meenakshi Amman kovil irukkura thoonga nagaram.","மீனாட்சி அம்மன் கோவில் இருக்கும் தூங்கா நகரம்."],"Madurai",["Pondicherry","Coimbatore","Madurai"]],
+    [["French vibe, beach, cafe, yellow veedugal.","பிரஞ்சு தெருக்கள், கடற்கரை, கஃபே & மஞ்சள் வீடுகள்."],"Pondicherry",["Pondicherry","Valparai","Karaikudi"]],
+    [["Periya Kovil (Brihadeeswarar) & Chola kalaichinnam.","பெரிய கோவில் & சோழர்களின் கலைச்சின்னம்."],"Thanjavur",["Thanjavur","Ooty","Courtallam"]],
+    [["Pamban paalam kadandhu poga vendiya theevu kovil ooru.","பாம்பன் பாலம் கடந்து செல்லும் தீவுக் கோவில் நகரம்."],"Rameswaram",["Madurai","Rameswaram","Kodaikanal"]],
+    [["Princess of hill stations, star-shaped lake & pine forest.","மலைவாசஸ்தல இளவரசி, நட்சத்திர ஏரி & பைன் காடுகள்."],"Kodaikanal",["Yercaud","Valparai","Kodaikanal"]],
+    [["Chettinad mansions, antique street & spicy virundhu.","செட்டிநாடு மாளிகைகள் & சுவையான விருந்துக்குப் பெயர் பெற்ற ஊர்."],"Karaikudi",["Karaikudi","Kanyakumari","Munnar"]]
+  ];
+  var rDeck = [], ri = 0, rs = 0, rLock = false, rTimer = null;
+  function resetRiddle(){
+    if(rTimer){ clearTimeout(rTimer); rTimer = null; }
+    rDeck = shuffle(RIDDLES); ri = 0; rs = 0; rLock = false;
+    $("rf").textContent = ""; $("rf").className = "status-msg"; $("rsc").textContent = "0";
+    if(!rLock) renderRiddle();
+  }
+  function renderRiddle(){
+    rLock = false;
+    var o = $("ro"); o.innerHTML = "";
+    if(ri >= rDeck.length){
+      $("rp").textContent = pick(UI.doneTxt);
+      var msg = rs >= 7
+        ? pick(["Vera level TN expert! 🏆","அசத்தல்! தமிழ்நாடு நிபுணர்! 🏆"])
+        : (rs >= 5 ? pick(["Super score! 👏","அருமையான மதிப்பெண்! 👏"]) : pick(["Nice try! Marubadiyum aadunga.","நல்ல முயற்சி! மீண்டும் விளையாடுங்கள்."]));
+      $("rq").textContent = pick([
+        "Unga score: " + rs + " / " + rDeck.length + " — " + msg,
+        "உங்கள் மதிப்பெண்: " + rs + " / " + rDeck.length + " — " + msg
+      ]);
+      return;
+    }
+    var cur = rDeck[ri];
+    $("rp").textContent = pick(UI.kelvi) + " " + (ri + 1) + " / " + rDeck.length;
+    $("rq").textContent = pick(cur[0]);
+    shuffle(cur[2]).forEach(function(n){
+      var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = n;
+      b.onclick = function(){
+        if(rLock) return; rLock = true;
+        var ok = n === cur[1];
+        if(ok){ rs++; $("rsc").textContent = rs; b.classList.add("right"); }
+        else { b.classList.add("wrong"); }
+        o.querySelectorAll("button").forEach(function(x){
+          x.disabled = true;
+          if(x.textContent === cur[1]) x.classList.add("right");
+        });
+        $("rf").className = "status-msg " + (ok ? "ok" : "bad");
+        $("rf").textContent = ok ? pick(["Correct! 🎉","சரியான பதில்! 🎉"]) : pick(["Illa. Sariyaana answer: ","தவறு. சரியான பதில்: "]) + cur[1];
+        rTimer = setTimeout(function(){
+          rTimer = null; $("rf").textContent = ""; $("rf").className = "status-msg";
+          ri++; renderRiddle();
+        }, 1150);
+      };
+      o.appendChild(b);
+    });
+  }
+  $("rr").onclick = resetRiddle;
+  resetRiddle();
+
+  // === OORU SCRAMBLE GAME ===
+  var SCRAMBLE_WORDS = [
+    ["OOTY",["Nilgiri malai raani","நீலகிரி மலைகளின் ராணி"]],
+    ["MADURAI",["Thoonga nagaram","தூங்கா நகரம்"]],
+    ["MUNNAR",["Tea gardens hill station","தேயிலைத் தோட்ட மலைவாசஸ்தலம்"]],
+    ["YERCAUD",["Salem pakkam hill station","சேலம் அருகில் உள்ள மலை"]],
+    ["VALPARAI",["Anamalai hairpin bends","ஆனைமலை கொண்டை ஊசி வளைவுகள்"]],
+    ["TANJORE",["Big temple ooru (short name)","பெரிய கோவில் ஊர் (குறுகிய பெயர்)"]],
+    ["CHENNAI",["Marina beach city","மெரினா கடற்கரை நகரம்"]],
+    ["KOLLI",["70 hairpin bends malai","70 கொண்டை ஊசி வளைவுகள் மலை"]]
+  ];
+  SCRAMBLE_WORDS = shuffle(SCRAMBLE_WORDS);
+  var scIdx = 0, scStreak = 0, scLetters = [], scPicked = [], scSolved = false;
+  function loadScramble(){
+    scSolved = false;
+    var word = SCRAMBLE_WORDS[scIdx % SCRAMBLE_WORDS.length][0];
+    var scrambled = shuffle(word.split(""));
+    if(scrambled.join("") === word) scrambled.reverse();
+    scLetters = scrambled.map(function(ch, i){ return {ch:ch, i:i, used:false}; });
+    scPicked = [];
+    $("scHint").textContent = "";
+    $("scMsg").textContent = ""; $("scMsg").className = "status-msg";
+    renderScramble();
+  }
+  function renderScramble(){
+    var ans = $("scAns"), pool = $("scPool");
+    ans.innerHTML = ""; pool.innerHTML = "";
+    if(!scPicked.length){
+      var ph = document.createElement("span");
+      ph.style.color = "var(--mute)"; ph.style.fontSize = ".95rem";
+      ph.textContent = pick(UI.scPlaceholder);
+      ans.appendChild(ph);
+    }
+    scPicked.forEach(function(item, pos){
+      var b = document.createElement("button"); b.type = "button"; b.className = "letter picked";
+      b.textContent = item.ch; b.disabled = scSolved;
+      b.onclick = function(){ if(scSolved) return; item.used = false; scPicked.splice(pos, 1); renderScramble(); };
+      ans.appendChild(b);
+    });
+    scLetters.forEach(function(item){
+      var b = document.createElement("button"); b.type = "button"; b.className = "letter";
+      b.textContent = item.ch; b.disabled = item.used || scSolved;
+      b.onclick = function(){ if(item.used || scSolved) return; item.used = true; scPicked.push(item); renderScramble(); checkScramble(); };
+      pool.appendChild(b);
+    });
+  }
+  function checkScramble(){
+    var target = SCRAMBLE_WORDS[scIdx % SCRAMBLE_WORDS.length][0];
+    if(scPicked.length < target.length) return;
+    var guess = scPicked.map(function(x){ return x.ch; }).join("");
+    if(guess === target){
+      scSolved = true; scStreak++; $("scStreak").textContent = scStreak;
+      $("scMsg").className = "status-msg ok";
+      $("scMsg").textContent = pick(["Super! Sariyaana ooru: ","அருமை! சரியான ஊர்: "]) + target + " 🎉";
+      renderScramble();
+    } else {
+      $("scMsg").className = "status-msg bad";
+      $("scMsg").textContent = pick(UI.scTryAgain);
+    }
+  }
+  $("scHintBtn").onclick = function(){
+    $("scHint").textContent = pick(UI.scHintBtn) + ": " + pick(SCRAMBLE_WORDS[scIdx % SCRAMBLE_WORDS.length][1]);
+  };
+  $("scClear").onclick = function(){
+    if(scSolved) return;
+    scLetters.forEach(function(x){ x.used = false; }); scPicked = [];
+    $("scMsg").textContent = ""; $("scMsg").className = "status-msg"; renderScramble();
+  };
+  $("scNext").onclick = function(){ scIdx++; loadScramble(); };
+  loadScramble();
+
+  // === THIRUKKURAL (10 verified kurals with Tanglish + Tamil meanings) ===
+  var K = [
+    [1,"கடவுள் வாழ்த்து","அகர முதல எழுத்தெல்லாம் ஆதி\nபகவன் முதற்றே உலகு",["Ezhuthukku ellam 'அ' muthal. Athu pola ulagukku muthal iraivan.","எழுத்துக்கள் அனைத்திற்கும் 'அ' முதல்; அதுபோல உலகிற்கு இறைவனே முதல்."]],
+    [391,"கல்வி","கற்க கசடறக் கற்பவை கற்றபின்\nநிற்க அதற்குத் தக",["Padikka vendiyathai thavarillama padi. Padicha pinnadi athupadi nadandhukko.","கற்க வேண்டியதைப் பிழையின்றி கற்று, அதன்வழி நடக்க வேண்டும்."]],
+    [314,"இன்னாசெய்யாமை","இன்னாசெய் தாரை ஒறுத்தல் அவர்நாண\nநன்னயம் செய்து விடல்",["Theengu seithavangala thandikka vendaam. Avanga vetkappadura alavukku nallathu senjuduvom.","தீமை செய்தவரை அவர் வெட்கப்படும் அளவிற்கு நன்மை செய்து திருத்துவதே சிறந்த தண்டனை."]],
+    [100,"இனியவை கூறல்","இனிய உளவாக இன்னாத கூறல்\nகனிஇருப்பக் காய்கவர்ந் தற்று",["Inimaiyaana sol irukkum bothu kodumaiyaana sol pesuvathu, pazham irukka kaai thinbathu pola.","இனிய சொல் இருக்கும்போது கடுஞ்சொல் பேசுவது, பழம் இருக்க காயை உண்பது போன்றது."]],
+    [39,"அறன் வலியுறுத்தல்","அறத்தான் வருவதே இன்பம் மற்றெல்லாம்\nபுறத்த புகழும் இல",["Nallavazhi la nadandhu varra santhosham thaan unmaiyaanathu.","நல்வழியில் வருவதே உண்மையான இன்பம்; மற்றவை புகழும் இன்பமும் அற்றவை."]],
+    [127,"அடக்கமுடைமை","யாகாவா ராயினும் நாகாக்க காவாக்கால்\nசோகாப்பர் சொல்லிழுக்குப் பட்டு",["Enna kaakkala-naalum naakka kaakkanum; illa-na vaarthaiyala thavara maatipom.","எதைக் காக்காவிட்டாலும் நாவைக் காக்க வேண்டும்; இல்லாவிடில் சொல்லால் துன்பம் வரும்."]],
+    [396,"கல்வி","தொட்டனைத் தூறும் மணற்கேணி மாந்தர்க்குக்\nகற்றனைத் தூறும் அறிவு",["Manal keni thondum alavukku thanni oorum. Athu pola padikkum alavukku arivu valarum.","மணற்கேணி தோண்டும் அளவு நீர் ஊறுவது போல, கற்கும் அளவு அறிவு வளரும்."]],
+    [400,"கல்வி","கேடில் விழுச்செல்வம் கல்வி ஒருவற்கு\nமாடல்ல மற்றை யவை",["Azhiyaatha unmaiyaana selvam kalvi thaan; matha selvam ellam nilaikathu.","ஒருவனுக்கு அழியாத சிறந்த செல்வம் கல்விதான்; மற்றவை நிலையற்றவை."]],
+    [475,"வலியறிதல்","பீலிபெய் சாகாடும் அச்சிறும் அப்பண்டம்\nசால மிகுத்துப் பெயின்",["Mayil iragu romba light-aa irundhaalum, alavukku meeri yethinaa vandiyoda achum udaiyum.","மயில் இறகு லேசானது என்றாலும், அளவுக்கு மேல் ஏற்றினால் வண்டியின் அச்சும் முறியும்."]],
+    [781,"நட்பு","செயற்கரிய யாவுள நட்பின் அதுபோல்\nவினைக்கரிய யாவுள காப்பு",["Nalla natpa vida sirandha thunaiyum illai, atha vida periya kaavalum illai.","நல்ல நட்பை விடச் சிறந்த துணையும் இல்லை; அதை விடப் பெரிய பாதுகாப்பும் இல்லை."]]
+  ];
+  var ki = Math.floor(Math.random() * K.length);
+  function showKural(){
+    var item = K[ki];
+    $("kmeta").textContent = "குறள் " + item[0] + " • " + item[1];
+    $("kt").textContent = item[2];
+    $("km").textContent = pick(item[3]);
+    $("kwa").href = "https://wa.me/?text=" + encodeURIComponent(
+      "திருக்குறள் " + item[0] + " (" + item[1] + ")\n" + item[2] + "\n\nபொருள்: " + item[3][1] + "\n— Krish Travels Waiting Zone"
+    );
+  }
+  $("kn").onclick = function(){ ki = (ki + 1) % K.length; showKural(); };
+  $("krnd").onclick = function(){
+    if(K.length < 2) return;
+    var next = ki;
+    while(next === ki) next = Math.floor(Math.random() * K.length);
+    ki = next; showKural();
+  };
+
+  // === TRAVEL TIPS ===
+  var TIPS = [
+    ["🏔️ Hills (Ooty, Kodaikanal, Valparai)","🏔️ மலைகள் (ஊட்டி, கொடைக்கானல், வால்பாறை)","Oct–Jun pleasant weather. Evening ku oru light jacket kandippa eduthukonga.","அக்டோபர்–ஜூன் இனிமையான வானிலை. மாலைக்கு ஒரு ஜாக்கெட் எடுத்துக்கொள்ளுங்கள்."],
+    ["🏖️ Beach (Kanyakumari, Rameswaram, Pondy)","🏖️ கடற்கரை (கன்னியாகுமரி, ராமேஸ்வரம், புதுச்சேரி)","Nov–Feb cool breeze. Sunrise time check pannitu early start pannunga.","நவம்பர்–பிப்ரவரி இதமான காற்று. சூரிய உதய நேரத்தை முன்கூட்டியே பாருங்கள்."],
+    ["🛕 Heritage (Madurai, Thanjavur, Karaikudi)","🛕 கோவில் & வரலாறு (மதுரை, தஞ்சாவூர், காரைக்குடி)","Morning or evening temple visit best — water bottle keep pannunga.","காலை அல்லது மாலை கோவில் தரிசனம் சிறந்தது — தண்ணீர் பாட்டில் வைத்துக்கொள்ளுங்கள்."],
+    ["🚌 Night bus comfort","🚌 இரவுப் பேருந்து வசதி","Earphones, neck pillow, extra phone charge + 1 water bottle always handy.","ஹெட்போன், கழுத்து தலையணை, சார்ஜ் மற்றும் தண்ணீர் பாட்டில் எப்போதும் கையில் இருக்கட்டும்."]
+  ];
+  function renderTips(){
+    var g = $("tipsGrid"); g.innerHTML = "";
+    TIPS.forEach(function(t){
+      var d = document.createElement("div"); d.className = "tip";
+      var b = document.createElement("b"); b.textContent = lang === "ta" ? t[1] : t[0];
+      var s = document.createElement("small"); s.textContent = lang === "ta" ? t[3] : t[2];
+      d.appendChild(b); d.appendChild(s); g.appendChild(d);
+    });
+  }
+
+  // === SPOTIFY EMBEDS ===
+  var sp = $("sp");
+  if(!CONFIG.SPOTIFY.length){
+    sp.innerHTML =
+      '<div class="links">' +
+      '<a href="https://open.spotify.com/search/tamil%20podcast" target="_blank" rel="noopener noreferrer"><span>Tamil podcasts</span><small>Spotify ↗</small></a>' +
+      '<a href="https://open.spotify.com/search/tamil%20melody" target="_blank" rel="noopener noreferrer"><span>Tamil melody</span><small>Spotify ↗</small></a>' +
+      '<a href="https://open.spotify.com/search/calm%20music" target="_blank" rel="noopener noreferrer"><span>Calm music</span><small>Spotify ↗</small></a>' +
+      '</div>';
+  } else {
+    CONFIG.SPOTIFY.forEach(function(x){
+      var m = /open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|show|episode|album|track)\/([A-Za-z0-9]+)/.exec(x.u);
+      if(!m) return;
+      var h = document.createElement("h3");
+      h.textContent = x.t; h.style.marginTop = "14px"; h.style.fontSize = "1.15rem";
+      var f = document.createElement("iframe");
+      f.src = "https://open.spotify.com/embed/" + m[1] + "/" + m[2];
+      f.height = "152"; f.loading = "lazy";
+      f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+      f.title = x.t;
+      sp.appendChild(h); sp.appendChild(f);
+    });
+  }
+
+  // === OFFLINE AMBIENT SOUND (Web Audio API) ===
+  var audioCtx = null, sndGain = null, sndNodes = [], activeSnd = "";
+  var sndBtns = document.querySelectorAll("[data-snd]");
+  function stopSound(){
+    sndNodes.forEach(function(n){ try{ if(n.stop) n.stop(); n.disconnect(); }catch(e){} });
+    sndNodes = []; activeSnd = "";
+    sndBtns.forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+    $("sndStop").disabled = true;
+  }
+  function createNoiseBuffer(ctx, type){
+    var len = ctx.sampleRate * 3;
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0), last = 0;
+    for(var i = 0; i < len; i++){
+      var white = Math.random() * 2 - 1;
+      if(type === "brown"){ data[i] = (last + 0.02 * white) / 1.02; last = data[i]; data[i] *= 3.2; }
+      else { data[i] = (last + 0.14 * white) / 1.14; last = data[i]; data[i] *= 1.9; }
+    }
+    return buf;
+  }
+  function playSound(kind){
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx) return;
+    if(activeSnd === kind){ stopSound(); return; }
+    stopSound();
+    if(!audioCtx) audioCtx = new Ctx();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    sndGain = audioCtx.createGain();
+    sndGain.gain.value = (parseInt($("sndVol").value, 10) / 100) * 0.45;
+    sndGain.connect(audioCtx.destination);
+    var src = audioCtx.createBufferSource();
+    src.buffer = createNoiseBuffer(audioCtx, kind === "rain" ? "pink" : "brown");
+    src.loop = true;
+    var filter = audioCtx.createBiquadFilter();
+    if(kind === "rain"){ filter.type = "bandpass"; filter.frequency.value = 1100; filter.Q.value = 0.45; }
+    else if(kind === "ocean"){
+      filter.type = "lowpass"; filter.frequency.value = 520;
+      var lfo = audioCtx.createOscillator(), lfoGain = audioCtx.createGain();
+      lfo.frequency.value = 0.12; lfoGain.gain.value = 260;
+      lfo.connect(lfoGain); lfoGain.connect(filter.frequency);
+      lfo.start(); sndNodes.push(lfo, lfoGain);
+    } else { filter.type = "lowpass"; filter.frequency.value = 180; }
+    src.connect(filter); filter.connect(sndGain); src.start();
+    sndNodes.push(src, filter, sndGain); activeSnd = kind;
+    sndBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.snd === kind ? "true" : "false"); });
+    $("sndStop").disabled = false;
+  }
+  sndBtns.forEach(function(b){ b.onclick = function(){ playSound(b.dataset.snd); }; });
+  $("sndStop").onclick = stopSound;
+  $("sndVol").oninput = function(){
+    if(sndGain) sndGain.gain.value = (parseInt($("sndVol").value, 10) / 100) * 0.45;
+  };
+
+  // === BREATHING EXERCISE ===
+  var PH = [
+    [["Moochu ulla izhunga","மூச்சை உள்ளே இழுங்கள்"], 4000, 1.45],
+    [["Pidichukonga","மூச்சை பிடியுங்கள்"], 3000, 1.45],
+    [["Mella veliya vidunga","மெல்ல வெளியே விடுங்கள்"], 6000, 1]
+  ];
+  var brDur = 120, brLeft = 120, brTimer = null, brTick = null, brRunning = false, brPh = 0, brRounds = 0;
+  var durBtns = document.querySelectorAll("[data-dur]");
+  function stopBreath(msg){
+    if(brTimer){ clearTimeout(brTimer); brTimer = null; }
+    if(brTick){ clearInterval(brTick); brTick = null; }
+    brRunning = false;
+    var c = $("bc");
+    c.style.transitionDuration = "600ms";
+    c.style.transform = "scale(1)";
+    brLeft = brDur; c.textContent = fmtTime(brLeft);
+    $("bt").textContent = msg || pick(UI.readyQ);
+    $("bst").textContent = pick(UI.startBtn);
+  }
+  durBtns.forEach(function(b){
+    b.onclick = function(){
+      brDur = parseInt(b.dataset.dur, 10);
+      durBtns.forEach(function(x){ x.classList.toggle("active", x === b); });
+      stopBreath(pick(UI.readyQ));
+    };
+  });
+  $("bst").onclick = function(){
+    if(brRunning){ stopBreath(pick(UI.readyQ)); return; }
+    brRunning = true; brLeft = brDur; brPh = 0;
+    $("bst").textContent = pick(UI.stopBtn);
+    $("bc").textContent = fmtTime(brLeft);
+    brTick = setInterval(function(){
+      brLeft--;
+      if(brLeft <= 0){
+        brRounds++;
+        $("brounds").textContent = pick(UI.roundsLbl) + ": " + brRounds;
+        stopBreath(pick(UI.calmDone));
+      } else { $("bc").textContent = fmtTime(brLeft); }
+    }, 1000);
+    (function runPhase(){
+      if(!brRunning) return;
+      var p = PH[brPh % PH.length];
+      $("bt").textContent = pick(p[0]);
+      var c = $("bc");
+      c.style.transitionDuration = p[1] + "ms";
+      c.style.transform = "scale(" + p[2] + ")";
+      brPh++; brTimer = setTimeout(runPhase, p[1]);
+    })();
+  };
+
+  // === APPLY LANGUAGE ACROSS ALL UI ===
+  function applyLang(){
+    $("langBtn").textContent = pick(UI.langBtn);
+    $("hdrCallTxt").textContent = pick(UI.hdrCall);
+    $("lbl-t-quiz").textContent = pick(UI.tQuiz);
+    $("lbl-t-games").textContent = pick(UI.tGames);
+    $("lbl-t-read").textContent = pick(UI.tRead);
+    $("lbl-t-listen").textContent = pick(UI.tListen);
+    $("lbl-t-calm").textContent = pick(UI.tCalm);
+    $("introTitle").textContent = pick(UI.introTitle);
+    $("introLead").textContent = pick(UI.introLead);
+    $("start").textContent = pick(UI.start);
+    $("bpTitle").textContent = pick(UI.bpTitle);
+    $("lblDest").textContent = pick(UI.lblDest);
+    $("lblBest").textContent = pick(UI.lblBest);
+    $("funNote").textContent = pick(UI.funNote);
+    $("copy").textContent = pick(UI.copy);
+    $("waShare").textContent = pick(UI.waShare);
+    $("dlPass").textContent = pick(UI.dlPass);
+    $("waBook").textContent = pick(UI.waBook);
+    $("again").textContent = pick(UI.again);
+    $("spinTitle").textContent = pick(UI.spinTitle);
+    $("spinLead").textContent = pick(UI.spinLead);
+    $("spin").textContent = pick(UI.spinBtn);
+    $("spinWa").textContent = pick(UI.spinWa);
+    $("chkTitle").textContent = pick(UI.chkTitle);
+    $("chkSub").textContent = pick(UI.chkSub);
+    $("chkReset").textContent = pick(UI.chkReset);
+    $("memTitle").textContent = pick(UI.memTitle);
+    $("lblMoves").textContent = pick(UI.lblMoves);
+    $("lblTime").textContent = pick(UI.lblTime);
+    $("lblBestScore").textContent = pick(UI.lblBestScore);
+    $("mr").textContent = pick(UI.again);
+    $("ridTitle").textContent = pick(UI.ridTitle);
+    $("lblScore").textContent = pick(UI.lblScore);
+    $("rr").textContent = pick(UI.again);
+    $("scTitle").textContent = pick(UI.scTitle);
+    $("lblStreak").textContent = pick(UI.lblStreak);
+    $("scHintBtn").textContent = pick(UI.scHintBtn);
+    $("scClear").textContent = pick(UI.scClear);
+    $("scNext").textContent = pick(UI.scNext);
+    $("kTitle").textContent = pick(UI.kTitle);
+    $("kn").textContent = pick(UI.kNext);
+    $("krnd").textContent = pick(UI.kRnd);
+    $("kwa").textContent = pick(UI.kShare);
+    $("readTitle").textContent = pick(UI.readTitle);
+    $("readLead").textContent = pick(UI.readLead);
+    $("rl1").textContent = pick(UI.rl1);
+    $("rl2").textContent = pick(UI.rl2);
+    $("rl3").textContent = pick(UI.rl3);
+    $("rl4").textContent = pick(UI.rl4);
+    $("tipsTitle").textContent = pick(UI.tipsTitle);
+    $("sndTitle").textContent = pick(UI.sndTitle);
+    $("sndLead").textContent = pick(UI.sndLead);
+    $("sndRain").textContent = pick(UI.sndRain);
+    $("sndOcean").textContent = pick(UI.sndOcean);
+    $("sndBus").textContent = pick(UI.sndBus);
+    $("lblVol").textContent = pick(UI.lblVol);
+    $("sndStop").textContent = pick(UI.sndStop);
+    $("spTitle").textContent = pick(UI.spTitle);
+    $("spLead").textContent = pick(UI.spLead);
+    $("calmTitle").textContent = pick(UI.calmTitle);
+    $("calmLead").textContent = pick(UI.calmLead);
+    $("dur1").textContent = pick(UI.dur1);
+    $("dur2").textContent = pick(UI.dur2);
+    $("dur5").textContent = pick(UI.dur5);
+    $("brounds").textContent = pick(UI.roundsLbl) + ": " + brRounds;
+    $("bst").textContent = brRunning ? pick(UI.stopBtn) : pick(UI.startBtn);
+    if(!brRunning) $("bt").textContent = pick(UI.readyQ);
+    $("officeTitle").textContent = pick(UI.officeTitle);
+    $("mapTxt").textContent = pick(UI.mapTxt);
+    $("reviewTxt").textContent = CONFIG.REVIEW_URL ? pick(UI.reviewGoogle) : pick(UI.reviewWa);
+    $("bookLink").textContent = pick(UI.bookLink);
+    $("callLink").textContent = pick(UI.callPrefix) + ": " + CONFIG.PHONE_LABEL;
+    $("wa").textContent = pick(UI.waBtn);
+    $("footTxt").textContent = pick(UI.footTxt);
+    $("installTxt").textContent = pick(UI.installTxt);
+    $("qrTxt").textContent = pick(UI.qrTxt);
+    $("shareSite").textContent = pick(UI.shareSite);
+
+    // Re-render dynamic widgets in active language
+    renderChecklist();
+    showBest();
+    showKural();
+    renderTips();
+    renderSpinInfo();
+    if(!$("quiz").hidden && score) renderQ();
+    if(!$("result").hidden && lastResult) renderResult();
+    if(!rLock) renderRiddle();
+    renderScramble();
+    if($("scHint").textContent){
+      $("scHint").textContent = pick(UI.scHintBtn) + ": " + pick(SCRAMBLE_WORDS[scIdx % SCRAMBLE_WORDS.length][1]);
+    }
+  }
+  $("langBtn").onclick = function(){
+    lang = lang === "ta" ? "en" : "ta";
+    storeSet("kt-lang", lang);
+    applyLang();
+  };
+  applyLang();
+
+  // === PWA: SERVICE WORKER + INSTALL PROMPT ===
+  if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("./sw.js").catch(function(){});
+    });
+  }
+  var deferredPrompt = null;
+  var installBtn = $("installBtn");
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.hidden = false;
+  });
+  installBtn.onclick = function(){
+    if(!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){
+      deferredPrompt = null;
+      installBtn.hidden = true;
+    }).catch(function(){});
+  };
+  window.addEventListener("appinstalled", function(){
+    deferredPrompt = null;
+    installBtn.hidden = true;
+  });
 })();
 </script>
 </body>
